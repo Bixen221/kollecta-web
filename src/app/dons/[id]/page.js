@@ -212,11 +212,19 @@ export default function DetailDonPage() {
             )}
 
             <div className="mb-6">
-              <h3 className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--txt2)' }}>Disponibilité</h3>
-              <div className="h-2 rounded-full overflow-hidden mb-2" style={{ backgroundColor: 'var(--bd)' }}>
-                <div className="h-full rounded-full" style={{ width: `${pourcent}%`, backgroundColor: 'var(--gr)' }} />
+              <h3 className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--txt2)' }}>Quantité</h3>
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-semibold" style={{ color: 'var(--txt)' }}>{don.quantite_total}</p>
+                <span
+                  className="text-xs font-bold px-2.5 py-1 rounded-full"
+                  style={{
+                    backgroundColor: don.quantite_dispo > 0 ? 'var(--grl)' : 'var(--card2)',
+                    color: don.quantite_dispo > 0 ? 'var(--gr)' : 'var(--txt3)',
+                  }}
+                >
+                  {don.quantite_dispo > 0 ? 'Disponible' : 'Attribué'}
+                </span>
               </div>
-              <p className="text-sm" style={{ color: 'var(--txt2)' }}>{don.quantite_dispo}/{don.quantite_total} disponibles</p>
             </div>
 
             <Link
