@@ -52,7 +52,7 @@ export default function ProfilPage() {
             className="mt-3 px-3 py-1 rounded-full text-xs font-semibold"
             style={{ backgroundColor: 'var(--orl)', color: 'var(--or)' }}
           >
-            {user.verifie ? '✅ Compte vérifié' : '⏳ Non vérifié'} · Membre Kollecta
+            {user.verifie ? '✅ Compte vérifié' : '⏳ Non vérifié'} · Membre Dieulo
           </span>
           {getBadgeMembre(user) && (
             <span

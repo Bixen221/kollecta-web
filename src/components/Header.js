@@ -65,7 +65,7 @@ export default function Header() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         <Link href="/" className="text-xl font-extrabold tracking-wide" style={{ color: 'var(--or)' }}>
-          KOLLECTA
+          DIEULO
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">

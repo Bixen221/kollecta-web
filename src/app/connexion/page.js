@@ -49,7 +49,7 @@ export default function ConnexionPage() {
           Bon retour !
         </h1>
         <p className="text-sm text-center mb-8" style={{ color: 'var(--txt2)' }}>
-          Connectez-vous à votre compte Kollecta
+          Connectez-vous à votre compte Dieulo
         </p>
 
         {erreur && (

@@ -99,7 +99,7 @@ export default function PublierDonPage() {
         </Link>
 
         <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>🎁 Publier un don</h1>
-        <p className="text-sm mb-8" style={{ color: 'var(--txt2)' }}>Partagez avec la communauté Kollecta</p>
+        <p className="text-sm mb-8" style={{ color: 'var(--txt2)' }}>Partagez avec la communauté Dieulo</p>
 
         {erreur && (
           <div className="mb-4 px-4 py-3 rounded-lg text-sm font-medium" style={{ backgroundColor: '#FDE8EB', color: '#8B1A2A' }}>

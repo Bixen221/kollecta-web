@@ -139,7 +139,7 @@ export default function DetailEncherePage() {
           <Link href="/encheres" className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-70" style={{ color: 'var(--txt2)' }}>
             <ArrowLeft size={16} /> Retour aux enchères
           </Link>
-          <BoutonPartager titre={enchere?.titre} texte={`Découvrez cette enchère sur Kollecta : ${enchere?.titre}`} />
+          <BoutonPartager titre={enchere?.titre} texte={`Découvrez cette enchère sur Dieulo : ${enchere?.titre}`} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

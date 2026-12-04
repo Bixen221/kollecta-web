@@ -66,7 +66,7 @@ export default function AdminPage() {
       { champ: 'note_moyenne', label: 'Note moyenne' },
       { champ: 'verifie', label: 'Vérifié' },
       { champ: 'cree_le', label: 'Date inscription' },
-    ], `kollecta-utilisateurs-${new Date().toISOString().slice(0,10)}.csv`);
+    ], `dieulo-utilisateurs-${new Date().toISOString().slice(0,10)}.csv`);
   };
 
   const exporterDons = () => {
@@ -81,7 +81,7 @@ export default function AdminPage() {
       { champ: 'prenom', label: 'Prénom propriétaire' },
       { champ: 'nom', label: 'Nom propriétaire' },
       { champ: 'cree_le', label: 'Date publication' },
-    ], `kollecta-dons-${new Date().toISOString().slice(0,10)}.csv`);
+    ], `dieulo-dons-${new Date().toISOString().slice(0,10)}.csv`);
   };
 
   const exporterEncheres = () => {
@@ -96,7 +96,7 @@ export default function AdminPage() {
       { champ: 'prenom', label: 'Prénom vendeur' },
       { champ: 'nom', label: 'Nom vendeur' },
       { champ: 'cree_le', label: 'Date publication' },
-    ], `kollecta-encheres-${new Date().toISOString().slice(0,10)}.csv`);
+    ], `dieulo-encheres-${new Date().toISOString().slice(0,10)}.csv`);
   };
 
   const verifierUser = async (u) => {

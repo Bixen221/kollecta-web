@@ -8,23 +8,23 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 export const metadata = {
   metadataBase: new URL('https://kollecta-web-teal.vercel.app'),
   title: {
-    default: "Kollecta — Dons et enchères solidaires au Sénégal",
+    default: "Dieulo — Dons et enchères solidaires au Sénégal",
     template: "%s",
   },
-  description: "Trouvez un don près de chez vous ou participez à des enchères solidaires. Kollecta connecte les Sénégalais autour du partage de nourriture, de matériel et d'objets.",
-  keywords: ["dons Sénégal", "enchères Sénégal", "solidarité Dakar", "don nourriture", "entraide sénégalaise", "Kollecta"],
-  authors: [{ name: "Kollecta" }],
+  description: "Trouvez un don près de chez vous ou participez à des enchères solidaires. Dieulo connecte les Sénégalais autour du partage de nourriture, de matériel et d'objets.",
+  keywords: ["dons Sénégal", "enchères Sénégal", "solidarité Dakar", "don nourriture", "entraide sénégalaise", "Dieulo"],
+  authors: [{ name: "Dieulo" }],
   openGraph: {
-    title: "Kollecta — Dons et enchères solidaires au Sénégal",
+    title: "Dieulo — Dons et enchères solidaires au Sénégal",
     description: "Trouvez un don près de chez vous ou participez à des enchères solidaires.",
     url: "https://kollecta-web-teal.vercel.app",
-    siteName: "Kollecta",
+    siteName: "Dieulo",
     locale: "fr_SN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kollecta — Dons et enchères solidaires au Sénégal",
+    title: "Dieulo — Dons et enchères solidaires au Sénégal",
     description: "Trouvez un don près de chez vous ou participez à des enchères solidaires.",
   },
   robots: {

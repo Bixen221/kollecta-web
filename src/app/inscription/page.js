@@ -107,7 +107,7 @@ export default function InscriptionPage() {
         style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
       >
         <h1 className="text-2xl font-extrabold mb-2 text-center" style={{ color: 'var(--txt)' }}>
-          Rejoignez Kollecta
+          Rejoignez Dieulo
         </h1>
         <p className="text-sm text-center mb-8" style={{ color: 'var(--txt2)' }}>
           Créez votre compte en quelques secondes

@@ -137,7 +137,7 @@ export default function DetailDonPage() {
           <Link href="/dons" className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-70" style={{ color: 'var(--txt2)' }}>
             <ArrowLeft size={16} /> Retour aux dons
           </Link>
-          <BoutonPartager titre={don?.titre} texte={`Découvrez ce don sur Kollecta : ${don?.titre}`} />
+          <BoutonPartager titre={don?.titre} texte={`Découvrez ce don sur Dieulo : ${don?.titre}`} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
