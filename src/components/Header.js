@@ -7,6 +7,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useState as useStateReact, useEffect } from 'react';
 import api from '@/services/api';
+import Logo from '@/components/Logo';
 
 export default function Header() {
   const [menuOuvert, setMenuOuvert] = useState(false);
@@ -64,8 +65,8 @@ export default function Header() {
       style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="text-xl font-extrabold tracking-wide" style={{ color: 'var(--or)' }}>
-          DIEULO
+        <Link href="/" className="flex items-center" aria-label="Dieulo, accueil">
+          <Logo height={34} />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">
