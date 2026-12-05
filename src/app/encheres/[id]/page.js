@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, MapPin, Star, ChevronRight, MessageCircle } from 'lucide-react';
+import { ArrowLeft, MapPin, Star, ChevronRight, MessageCircle, Clock, Users, Trophy } from 'lucide-react';
 import BoutonPartager from '@/components/BoutonPartager';
 import { io } from 'socket.io-client';
 import api from '@/services/api';
@@ -18,9 +18,9 @@ const getTempsRestant = (fin_le) => {
   const h = Math.floor(diff / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
-  if (h > 24) return { texte: Math.floor(h / 24) + 'j ' + (h % 24) + 'h', urgent: false };
-  if (h >= 1) return { texte: h + 'h ' + m + 'm', urgent: false };
-  return { texte: m + 'm ' + s + 's', urgent: true };
+  if (h >= 24) return { texte: Math.floor(h / 24) + ' j ' + (h % 24) + ' h', urgent: false };
+  if (h >= 1) return { texte: h + ' h ' + String(m).padStart(2, '0') + ' min', urgent: false };
+  return { texte: m + ' min ' + String(s).padStart(2, '0') + ' s', urgent: true };
 };
 
 export default function DetailEncherePage() {
@@ -132,43 +132,48 @@ export default function DetailEncherePage() {
   const estTerminee = enchere.statut === 'termine' || new Date(enchere.fin_le) <= new Date();
   const estEnCours = enchere.statut === 'en_cours' && !estTerminee;
   const estGagnant = enchere.meilleur_offrant_id === user?.id;
+  const nbOffres = Number(enchere.nb_offres || 0);
+  const prix = Number(enchere.offre_actuelle || enchere.prix_depart || 0);
+  const fcfa = (n) => Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
+  const ajouter = (pas) => setMontant(String(Math.max(Number(montant) || 0, prix) + pas));
+  const dateFin = new Date(enchere.fin_le).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
   return (
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex items-center justify-between mb-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div className="flex items-center justify-between mb-5">
           <Link href="/encheres" className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-70" style={{ color: 'var(--txt2)' }}>
             <ArrowLeft size={16} /> Retour aux ventes
           </Link>
           <BoutonPartager titre={enchere?.titre} texte={`Découvrez cette vente sur Dieulo : ${enchere?.titre}`} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <div
-              className="h-80 rounded-2xl overflow-hidden flex items-center justify-center border relative"
-              style={{ backgroundColor: 'var(--card2)', borderColor: 'var(--bd)' }}
-            >
+        <div className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr] gap-6 md:gap-10 items-start">
+          {/* PHOTOS */}
+          <div className="md:sticky md:top-24">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center relative" style={{ backgroundColor: 'var(--card2)' }}>
               {photos.length > 0 ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photos[photoActive]} alt={enchere.titre} className="w-full h-full object-cover" />
               ) : (
                 <Icone nom="objet" className="text-7xl" />
               )}
-              {estEnCours && (
-                <span className="absolute top-3 left-3 text-white text-xs font-bold px-3 py-1.5 rounded-full" style={{ backgroundColor: 'var(--bord)' }}>
-                  EN DIRECT
-                </span>
-              )}
+              <span
+                className="absolute top-3 left-3 text-xs font-bold px-3 py-1.5 rounded-full"
+                style={estEnCours ? { backgroundColor: 'var(--bord)', color: '#FFFFFF' } : { backgroundColor: 'var(--card)', color: 'var(--txt2)' }}
+              >
+                {estEnCours ? 'En direct' : estTerminee ? 'Terminée' : 'À venir'}
+              </span>
             </div>
             {photos.length > 1 && (
-              <div className="flex gap-2 mt-3">
+              <div className="flex gap-2 mt-3 overflow-x-auto">
                 {photos.map((p, i) => (
                   <button
                     key={i}
                     onClick={() => setPhotoActive(i)}
-                    className="w-16 h-16 rounded-lg overflow-hidden border-2"
-                    style={{ borderColor: i === photoActive ? 'var(--or)' : 'var(--bd)' }}
+                    aria-label={`Photo ${i + 1}`}
+                    className="w-16 h-16 shrink-0 rounded-lg overflow-hidden border-2"
+                    style={{ borderColor: i === photoActive ? 'var(--or)' : 'transparent' }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p} alt="" className="w-full h-full object-cover" />
@@ -178,144 +183,156 @@ export default function DetailEncherePage() {
             )}
           </div>
 
-          <div>
-            {enchere.numero && (
-              <p className="text-xs font-bold mb-1" style={{ color: 'var(--txt3)' }}>ID: #{String(enchere.numero).padStart(5, '0')}</p>
-            )}
-            <h1 className="text-2xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>{enchere.titre}</h1>
-            <p className="flex items-center gap-1.5 text-sm mb-6" style={{ color: 'var(--txt2)' }}>
-              <MapPin size={15} /> {enchere.quartier}, {enchere.ville}
-            </p>
-
-            {estEnCours && temps && (
-              <div
-                className="rounded-2xl p-5 mb-4 text-center border"
-                style={{ backgroundColor: temps.urgent ? '#FDE8EB' : 'var(--card2)', borderColor: temps.urgent ? 'var(--bord)' : 'var(--bd)' }}
-              >
-                <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--txt2)' }}>Temps restant</p>
-                <p className="text-3xl font-extrabold" style={{ color: temps.urgent ? '#CC2222' : 'var(--or)' }}>{temps.texte}</p>
-              </div>
-            )}
-
-            <div
-              className="rounded-2xl p-5 mb-6 flex justify-between items-center border"
-              style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
-            >
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--txt2)' }}>Offre actuelle</p>
-                <p className="text-3xl font-extrabold" style={{ color: 'var(--bord)' }}>{enchere.offre_actuelle?.toLocaleString()} FCFA</p>
-                <p className="text-xs mt-1" style={{ color: 'var(--txt2)' }}>{enchere.nb_offres} offres</p>
-              </div>
-              {estGagnant && estEnCours && (
-                <span className="px-3 py-2 rounded-xl text-xs font-bold border" style={{ backgroundColor: 'var(--orl)', borderColor: 'var(--or)', color: 'var(--or)' }}>
-                  Vous menez !
-                </span>
-              )}
+          <div className="flex flex-col gap-5">
+            {/* TITRE */}
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight" style={{ color: 'var(--txt)' }}>{enchere.titre}</h1>
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" style={{ color: 'var(--txt2)' }}>
+                <span className="inline-flex items-center gap-1"><MapPin size={15} aria-hidden="true" /> {enchere.quartier}, {enchere.ville}</span>
+                {enchere.numero && <span style={{ color: 'var(--txt3)' }}>Réf. {String(enchere.numero).padStart(5, '0')}</span>}
+              </p>
             </div>
 
-            {enchere.description && (
-              <div className="mb-6">
-                <h3 className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: 'var(--txt2)' }}>Description</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--txt)' }}>{enchere.description}</p>
-              </div>
-            )}
-
-            <Link
-              href={`/profil-public/${enchere.vendeur_id}?nom=${encodeURIComponent(enchere.nom)}&prenom=${encodeURIComponent(enchere.prenom)}`}
-              className="mb-6 flex items-center gap-3 hover:opacity-80 transition"
-            >
-              <div className="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm" style={{ backgroundColor: 'var(--bord)' }}>
-                {enchere.prenom?.[0]}{enchere.nom?.[0]}
-              </div>
-              <div className="flex-1">
-                <p className="font-bold text-sm" style={{ color: 'var(--txt)' }}>{enchere.prenom} {enchere.nom}</p>
-                <p className="flex items-center gap-1 text-xs" style={{ color: 'var(--txt2)' }}>
-                  <Star size={12} /> {enchere.note_moyenne}
-                </p>
-              </div>
-              <ChevronRight size={18} style={{ color: 'var(--txt3)' }} />
-            </Link>
-
-            {erreur && (
-              <div className="mb-4 px-4 py-3 rounded-lg text-sm font-medium" style={{ backgroundColor: '#FDE8EB', color: '#8B1A2A' }}>
-                {erreur}
-              </div>
-            )}
-
-            {!estVendeur && estEnCours && (
-              <div className="flex gap-3">
-                <div className="flex-1 flex items-center border rounded-xl px-4" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--bd)' }}>
-                  <input
-                    type="number"
-                    value={montant}
-                    onChange={(e) => setMontant(e.target.value)}
-                    className="w-full py-3 outline-none bg-transparent font-bold text-lg"
-                    style={{ color: 'var(--or)' }}
-                  />
-                  <span className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>FCFA</span>
+            {/* CARTE D'ACTION : prix, chrono, offres, formulaire */}
+            <section className="rounded-2xl p-5 sm:p-6" style={{ backgroundColor: 'var(--card)', border: '1px solid var(--bd)' }} aria-label="Offre">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>
+                    {estTerminee ? (nbOffres ? 'Vendu à' : 'Prix de départ') : nbOffres ? 'Offre actuelle' : 'Prix de départ'}
+                  </p>
+                  <p className="text-3xl sm:text-4xl font-extrabold mt-0.5" style={{ color: 'var(--bord)' }}>{fcfa(prix)}</p>
                 </div>
-                <button
-                  onClick={handlePlacerOffre}
-                  disabled={placing}
-                  className="btn-action px-6 py-3 rounded-xl font-bold text-white transition disabled:opacity-60"
-                >
-                  {placing ? '...' : 'Faire une offre'}
-                </button>
+                {estGagnant && nbOffres > 0 && (
+                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold" style={{ backgroundColor: 'var(--orl)', color: 'var(--or)' }}>
+                    <Trophy size={14} aria-hidden="true" /> {estTerminee ? 'Vous avez gagné' : 'Vous menez'}
+                  </span>
+                )}
               </div>
-            )}
 
-            {estVendeur && (
-              <div className="px-4 py-4 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt2)' }}>
-                Ceci est votre vente
-              </div>
-            )}
-
-            {!estVendeur && estTerminee && estGagnant && (
-              <div className="flex flex-col gap-3">
-                <div className="px-4 py-4 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--orl)', color: 'var(--or)' }}>
-                  Félicitations, vous avez remporté cette vente !
-                </div>
-                <button
-                  onClick={handleContacter}
-                  className="w-full py-3 rounded-xl font-bold border flex items-center justify-center gap-2 hover-surface transition"
-                  style={{ borderColor: 'var(--bd)', color: 'var(--txt)' }}
-                >
-                  <MessageCircle size={18} /> Contacter le vendeur
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-10">
-          <h3 className="text-lg font-extrabold mb-4" style={{ color: 'var(--txt)' }}>Historique des offres</h3>
-          {offres.length === 0 ? (
-            <p className="text-sm" style={{ color: 'var(--txt2)' }}>Aucune offre. Soyez le premier !</p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {offres.map((o, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-3 p-3 rounded-xl border"
-                  style={{
-                    backgroundColor: i === 0 ? 'var(--orl)' : 'var(--card)',
-                    borderColor: i === 0 ? 'var(--or)' : 'var(--bd)',
-                  }}
-                >
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style={{ backgroundColor: 'var(--card2)', color: 'var(--or)' }}>
-                    {o.prenom?.[0]}{o.nom?.[0]}
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold" style={{ color: 'var(--txt)' }}>{o.prenom} {o.nom}</p>
-                    <p className="text-xs" style={{ color: 'var(--txt2)' }}>{new Date(o.cree_le).toLocaleTimeString('fr-SN')}</p>
-                  </div>
-                  <p className="font-bold" style={{ color: i === 0 ? 'var(--or)' : 'var(--txt2)' }}>
-                    {o.montant?.toLocaleString()} FCFA
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="rounded-xl px-3 py-2.5" style={{ backgroundColor: estEnCours && temps?.urgent ? 'var(--bordl)' : 'var(--card2)' }}>
+                  <p className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--txt2)' }}><Clock size={14} aria-hidden="true" /> {estEnCours ? 'Se termine dans' : 'Fin'}</p>
+                  <p className="mt-0.5 font-extrabold text-lg tabular-nums" style={{ color: estEnCours && temps?.urgent ? 'var(--bord)' : 'var(--txt)' }}>
+                    {estEnCours ? temps?.texte : 'Terminée'}
                   </p>
                 </div>
-              ))}
-            </div>
-          )}
+                <div className="rounded-xl px-3 py-2.5" style={{ backgroundColor: 'var(--card2)' }}>
+                  <p className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--txt2)' }}><Users size={14} aria-hidden="true" /> Offres</p>
+                  <p className="mt-0.5 font-extrabold text-lg" style={{ color: 'var(--txt)' }}>{nbOffres} {nbOffres > 1 ? 'offres' : 'offre'}</p>
+                </div>
+              </div>
+              {estEnCours && <p className="mt-2 text-xs" style={{ color: 'var(--txt3)' }}>Fin le {dateFin}</p>}
+
+              {erreur && (
+                <p className="mt-4 px-4 py-3 rounded-lg text-sm font-medium" role="alert" style={{ backgroundColor: 'var(--bordl)', color: 'var(--bord)' }}>{erreur}</p>
+              )}
+
+              {!estVendeur && estEnCours && (
+                <div className="mt-5">
+                  <label htmlFor="montant" className="block text-sm font-semibold mb-1.5" style={{ color: 'var(--txt)' }}>Ton offre</label>
+                  <div className="flex items-center rounded-xl px-4" style={{ backgroundColor: 'var(--bg)', border: '1px solid var(--bd)' }}>
+                    <input
+                      id="montant"
+                      type="number"
+                      inputMode="numeric"
+                      value={montant}
+                      onChange={(e) => setMontant(e.target.value)}
+                      className="w-full py-3 outline-none bg-transparent font-bold text-lg"
+                      style={{ color: 'var(--txt)' }}
+                    />
+                    <span className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>FCFA</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {[1000, 5000, 10000].map((pas) => (
+                      <button key={pas} type="button" onClick={() => ajouter(pas)} className="px-3 py-1.5 rounded-full text-sm font-semibold" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt)' }}>
+                        + {pas.toLocaleString('fr-FR')}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs" style={{ color: 'var(--txt3)' }}>Minimum : {fcfa(prix + 1)}</p>
+                  <button
+                    onClick={handlePlacerOffre}
+                    disabled={placing}
+                    className="mt-4 w-full h-13 py-3.5 rounded-xl font-bold text-white transition disabled:opacity-60"
+                    style={{ backgroundColor: 'var(--bord)' }}
+                  >
+                    {placing ? 'Envoi…' : user ? 'Faire une offre' : 'Se connecter pour faire une offre'}
+                  </button>
+                </div>
+              )}
+
+              {estVendeur && (
+                <p className="mt-5 px-4 py-3 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt2)' }}>
+                  C&apos;est ta vente : tu verras les offres arriver ici.
+                </p>
+              )}
+
+              {!estVendeur && estTerminee && estGagnant && (
+                <button
+                  onClick={handleContacter}
+                  className="mt-5 w-full py-3.5 rounded-xl font-bold flex items-center justify-center gap-2"
+                  style={{ backgroundColor: 'var(--gr)', color: '#FFFFFF' }}
+                >
+                  <MessageCircle size={18} aria-hidden="true" /> Contacter le vendeur
+                </button>
+              )}
+            </section>
+
+            {/* VENDEUR */}
+            <Link
+              href={`/profil-public/${enchere.vendeur_id}?nom=${encodeURIComponent(enchere.nom)}&prenom=${encodeURIComponent(enchere.prenom)}`}
+              className="flex items-center gap-3 rounded-2xl p-4 hover:opacity-90 transition"
+              style={{ backgroundColor: 'var(--card)', border: '1px solid var(--bd)' }}
+            >
+              <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{ backgroundColor: 'var(--or)' }}>
+                {enchere.prenom?.[0]}{enchere.nom?.[0]}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold" style={{ color: 'var(--txt2)' }}>Vendu par</p>
+                <p className="font-bold truncate" style={{ color: 'var(--txt)' }}>{enchere.prenom} {enchere.nom}</p>
+                <p className="flex items-center gap-1 text-xs" style={{ color: 'var(--txt2)' }}>
+                  <Star size={12} fill="currentColor" aria-hidden="true" style={{ color: 'var(--or)' }} />
+                  {Number(enchere.note_moyenne) > 0 ? Number(enchere.note_moyenne).toFixed(1) : 'Pas encore noté'}
+                </p>
+              </div>
+              <span className="text-sm font-semibold inline-flex items-center gap-1" style={{ color: 'var(--bord)' }}>Profil <ChevronRight size={16} aria-hidden="true" /></span>
+            </Link>
+
+            {/* DESCRIPTION */}
+            {enchere.description && (
+              <section>
+                <h2 className="font-extrabold mb-1.5" style={{ color: 'var(--txt)' }}>Description</h2>
+                <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--txt2)' }}>{enchere.description}</p>
+              </section>
+            )}
+
+            {/* HISTORIQUE */}
+            <section>
+              <h2 className="font-extrabold mb-3" style={{ color: 'var(--txt)' }}>Historique des offres</h2>
+              {offres.length === 0 ? (
+                <p className="text-sm" style={{ color: 'var(--txt2)' }}>{estEnCours ? 'Aucune offre pour l’instant. Fais la première !' : 'Aucune offre.'}</p>
+              ) : (
+                <ol className="flex flex-col gap-2">
+                  {offres.map((o, i) => (
+                    <li
+                      key={i}
+                      className="flex items-center gap-3 p-3 rounded-xl"
+                      style={{ backgroundColor: i === 0 ? 'var(--orl)' : 'var(--card)' }}
+                    >
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style={{ backgroundColor: 'var(--card2)', color: 'var(--or)' }}>
+                        {o.prenom?.[0]}{o.nom?.[0]}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold truncate" style={{ color: 'var(--txt)' }}>{o.prenom} {o.nom?.[0]}.</p>
+                        <p className="text-xs" style={{ color: 'var(--txt2)' }}>{new Date(o.cree_le).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+                      </div>
+                      <p className="font-bold tabular-nums" style={{ color: i === 0 ? 'var(--bord)' : 'var(--txt2)' }}>{fcfa(o.montant)}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          </div>
         </div>
       </div>
     </main>
