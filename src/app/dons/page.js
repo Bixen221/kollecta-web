@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import api from '@/services/api';
 import { useReservations } from '@/context/ReservationsContext';
 import { useAuth } from '@/context/AuthContext';
+import useLocalite from '@/hooks/useLocalite';
+import ChoixLocalite from '@/components/ChoixLocalite';
 
 export default function DonsPage() {
   const [dons,       setDons]       = useState([]);
@@ -16,6 +18,10 @@ export default function DonsPage() {
   const parPage = 12;
   const { estReserve, getReservation, charger: rechargerResas } = useReservations();
   const { user } = useAuth();
+  const { localite, setLocalite, utiliserPosition, pret } = useLocalite();
+  const [zone, setZone] = useState(null);
+  const [changerLieu, setChangerLieu] = useState(false);
+  const zoneActive = zone ?? (localite?.quartier ? 'quartier' : localite?.ville ? 'ville' : 'partout');
 
   const filtres = ['Tout', 'Nourriture', 'Matériels', 'Urgent', 'Réservés'];
 
@@ -27,6 +33,8 @@ export default function DonsPage() {
         if (filtre === 'Nourriture') params.type = 'nourriture';
         if (filtre === 'Matériels')  params.type = 'materiel';
         if (filtre === 'Urgent')     params.urgent = true;
+        if (zoneActive !== 'partout' && localite?.ville) params.ville = localite.ville;
+        if (zoneActive === 'quartier' && localite?.quartier) params.quartier = localite.quartier;
         const res = await api.get('/dons', { params });
         setDons(res.dons || []);
       } catch (err) {
@@ -35,8 +43,8 @@ export default function DonsPage() {
         setLoading(false);
       }
     };
-    charger();
-  }, [filtre]);
+    if (pret) charger();
+  }, [filtre, pret, zoneActive, localite]);
 
   const handleAnnuler = async (donId, e) => {
     e.preventDefault();
@@ -52,7 +60,6 @@ export default function DonsPage() {
     }
   };
 
-  console.log('DEBUG user.id:', user?.id, 'exemple don proprietaire_id:', dons[0]?.proprietaire_id, dons[1]?.proprietaire_id);
   const donsFiltres = dons
     .filter(d => d.proprietaire_id !== user?.id)
     .filter(d => filtre === 'Réservés' ? estReserve(d.id) : !estReserve(d.id))
@@ -94,6 +101,41 @@ export default function DonsPage() {
             <span className="hidden sm:inline">Rechercher</span>
           </button>
         </div>
+
+        <div className="flex gap-2 mb-3 flex-wrap items-center" role="group" aria-label="Zone">
+          <MapPin size={16} aria-hidden="true" style={{ color: 'var(--txt2)' }} />
+          {[
+            ...(localite?.quartier ? [['quartier', localite.quartier]] : []),
+            ...(localite?.ville ? [['ville', localite.ville]] : []),
+            ['partout', 'Tout le Sénégal'],
+          ].map(([cle, label]) => (
+            <button
+              key={cle}
+              type="button"
+              onClick={() => { setZone(cle); setPage(1); }}
+              aria-pressed={zoneActive === cle}
+              className="px-4 py-2 rounded-full text-sm font-semibold border transition"
+              style={{
+                backgroundColor: zoneActive === cle ? 'var(--gr)' : 'var(--card)',
+                borderColor: zoneActive === cle ? 'var(--gr)' : 'var(--bd)',
+                color: zoneActive === cle ? 'white' : 'var(--txt2)',
+              }}
+            >
+              {label}
+            </button>
+          ))}
+          <button type="button" onClick={() => setChangerLieu((v) => !v)} className="text-sm font-semibold underline underline-offset-4 ml-1" style={{ color: 'var(--bord)' }}>
+            {localite ? 'Changer de lieu' : 'Choisir mon quartier'}
+          </button>
+        </div>
+        {changerLieu && (
+          <ChoixLocalite
+            localite={localite}
+            onChoisir={(l) => { setLocalite(l); setZone(null); setChangerLieu(false); }}
+            onPosition={async () => { await utiliserPosition(); setZone(null); setChangerLieu(false); }}
+            onFermer={() => setChangerLieu(false)}
+          />
+        )}
 
         <div className="flex gap-2 mb-8 flex-wrap">
           {filtres.map((f) => (

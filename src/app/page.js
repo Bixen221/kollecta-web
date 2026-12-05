@@ -2,8 +2,10 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Gift, Gavel, MapPin, Clock, Package, Utensils, Plus, AlertCircle } from 'lucide-react';
+import { Gift, Gavel, MapPin, Clock, Package, Utensils, Plus, AlertCircle, Pencil } from 'lucide-react';
 import api from '@/services/api';
+import useLocalite from '@/hooks/useLocalite';
+import ChoixLocalite from '@/components/ChoixLocalite';
 
 function tempsRestant(fin) {
   const ms = new Date(fin) - new Date();
@@ -27,28 +29,57 @@ function Vignette({ src, alt, type }) {
   );
 }
 
+// Cherche d'abord dans le quartier, puis la ville, puis tout le Sénégal, jusqu'à avoir assez d'annonces.
+async function chargerPresDeChezToi(chemin, cle, base, localite, minimum) {
+  const vus = new Map();
+  const ajouter = (liste) => liste.forEach((x) => { if (!vus.has(x.id)) vus.set(x.id, x); });
+  if (localite?.quartier) {
+    const r = await api.get(chemin, { params: { ...base, ville: localite.ville, quartier: localite.quartier } });
+    ajouter(r[cle] || []);
+  }
+  if (localite?.ville && vus.size < minimum) {
+    const r = await api.get(chemin, { params: { ...base, ville: localite.ville } });
+    ajouter(r[cle] || []);
+  }
+  const local = vus.size;
+  if (vus.size < minimum) {
+    const r = await api.get(chemin, { params: base });
+    ajouter(r[cle] || []);
+  }
+  return { liste: [...vus.values()].slice(0, base.limite), local };
+}
+
 export default function Accueil() {
+  const { localite, setLocalite, utiliserPosition, plusTard, pret, aDemander } = useLocalite();
   const [dons, setDons] = useState([]);
   const [encheres, setEncheres] = useState([]);
+  const [nbLocal, setNbLocal] = useState(0);
   const [chargement, setChargement] = useState(true);
+  const [changer, setChanger] = useState(false);
 
   useEffect(() => {
+    if (!pret) return;
+    let actif = true;
     const charger = async () => {
+      setChargement(true);
       try {
-        const [resDons, resEncheres] = await Promise.all([
-          api.get('/dons?limite=8'),
-          api.get('/encheres?statut=en_cours&limite=6'),
+        const [d, e] = await Promise.all([
+          chargerPresDeChezToi('/dons', 'dons', { limite: 8 }, localite, 4),
+          chargerPresDeChezToi('/encheres', 'encheres', { statut: 'en_cours', limite: 8 }, localite, 4),
         ]);
-        setDons(resDons.dons || []);
-        setEncheres(resEncheres.encheres || []);
+        if (!actif) return;
+        setDons(d.liste); setNbLocal(d.local); setEncheres(e.liste);
       } catch (err) {
         console.error(err);
       } finally {
-        setChargement(false);
+        if (actif) setChargement(false);
       }
     };
     charger();
-  }, []);
+    return () => { actif = false; };
+  }, [pret, localite]);
+
+  const lieu = localite ? (localite.quartier ? `${localite.quartier}, ${localite.ville}` : localite.ville) : null;
 
   const vitrine = dons.filter((d) => d.photos?.[0]).slice(0, 3);
 
@@ -111,11 +142,37 @@ export default function Accueil() {
       {/* DONS DU MOMENT */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
         <div className="flex items-end justify-between gap-4 mb-6">
-          <h2 className="dl-h2" style={{ color: 'var(--txt)' }}>Disponibles près de chez toi</h2>
+          <div>
+            <h2 className="dl-h2" style={{ color: 'var(--txt)' }}>{lieu ? 'Disponibles près de chez toi' : 'Disponibles en ce moment'}</h2>
+            {lieu && !changer && (
+              <p className="mt-2 text-sm inline-flex flex-wrap items-center gap-x-2 gap-y-1" style={{ color: 'var(--txt2)' }}>
+                <MapPin size={15} aria-hidden="true" /> Autour de <strong style={{ color: 'var(--txt)' }}>{lieu}</strong>
+                <button type="button" onClick={() => setChanger(true)} className="inline-flex items-center gap-1 underline underline-offset-4 font-semibold" style={{ color: 'var(--bord)' }}>
+                  <Pencil size={13} aria-hidden="true" /> Changer
+                </button>
+              </p>
+            )}
+          </div>
           <Link href="/dons" className="font-semibold text-sm underline underline-offset-4 shrink-0" style={{ color: 'var(--bord)' }}>
             Tous les dons
           </Link>
         </div>
+
+        {(aDemander || changer) && (
+          <ChoixLocalite
+            localite={localite}
+            onChoisir={(l) => { setLocalite(l); setChanger(false); }}
+            onPosition={async () => { await utiliserPosition(); setChanger(false); }}
+            onPlusTard={plusTard}
+            onFermer={changer ? () => setChanger(false) : undefined}
+          />
+        )}
+
+        {lieu && !chargement && dons.length > 0 && nbLocal < dons.length && (
+          <p className="mb-4 text-sm" style={{ color: 'var(--txt2)' }}>
+            {nbLocal === 0 ? `Pas encore de don autour de ${lieu} : voici les plus récents du Sénégal.` : `Peu de dons autour de ${lieu} pour l\u2019instant : on t\u2019en montre aussi d\u2019autres.`}
+          </p>
+        )}
 
         {chargement ? (
           <p style={{ color: 'var(--txt2)' }}>Chargement des dons…</p>
