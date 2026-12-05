@@ -148,9 +148,30 @@ export default function DetailEncherePage() {
           <BoutonPartager titre={enchere?.titre} texte={`Découvrez cette vente sur Dieulo : ${enchere?.titre}`} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr] gap-6 md:gap-10 items-start">
-          {/* PHOTOS */}
-          <div>
+        <div className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr] gap-x-10 gap-y-5 items-start">
+          {/* 1. TITRE ET DETAILS (au-dessus des photos) */}
+          <div className="md:col-start-1 flex flex-col gap-4">
+            {/* TITRE */}
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight" style={{ color: 'var(--txt)' }}>{enchere.titre}</h1>
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" style={{ color: 'var(--txt2)' }}>
+                <span className="inline-flex items-center gap-1"><MapPin size={15} aria-hidden="true" /> {enchere.quartier}, {enchere.ville}</span>
+                {enchere.numero && <span style={{ color: 'var(--txt3)' }}>Réf. {String(enchere.numero).padStart(5, '0')}</span>}
+              </p>
+            </div>
+
+            {/* DESCRIPTION */}
+            {enchere.description && (
+              <section>
+                <h2 className="font-extrabold mb-1.5" style={{ color: 'var(--txt)' }}>Description</h2>
+                <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--txt2)' }}>{enchere.description}</p>
+              </section>
+            )}
+
+          </div>
+
+          {/* 2. PHOTOS */}
+          <div className="md:col-start-1">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center relative" style={{ backgroundColor: 'var(--card2)' }}>
               {photos.length > 0 ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -181,49 +202,10 @@ export default function DetailEncherePage() {
                 ))}
               </div>
             )}
-
-            <div className="mt-5 flex flex-col gap-5">
-              {/* VENDEUR */}
-              <Link
-                href={`/profil-public/${enchere.vendeur_id}?nom=${encodeURIComponent(enchere.nom)}&prenom=${encodeURIComponent(enchere.prenom)}`}
-                className="flex items-center gap-3 rounded-2xl p-4 hover:opacity-90 transition"
-                style={{ backgroundColor: 'var(--card)', border: '1px solid var(--bd)' }}
-              >
-                <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{ backgroundColor: 'var(--or)' }}>
-                  {enchere.prenom?.[0]}{enchere.nom?.[0]}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold" style={{ color: 'var(--txt2)' }}>Vendu par</p>
-                  <p className="font-bold truncate" style={{ color: 'var(--txt)' }}>{enchere.prenom} {enchere.nom}</p>
-                  <p className="flex items-center gap-1 text-xs" style={{ color: 'var(--txt2)' }}>
-                    <Star size={12} fill="currentColor" aria-hidden="true" style={{ color: 'var(--or)' }} />
-                    {Number(enchere.note_moyenne) > 0 ? Number(enchere.note_moyenne).toFixed(1) : 'Pas encore noté'}
-                  </p>
-                </div>
-                <span className="text-sm font-semibold inline-flex items-center gap-1" style={{ color: 'var(--bord)' }}>Profil <ChevronRight size={16} aria-hidden="true" /></span>
-              </Link>
-
-              {/* TITRE */}
-              <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight" style={{ color: 'var(--txt)' }}>{enchere.titre}</h1>
-                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" style={{ color: 'var(--txt2)' }}>
-                  <span className="inline-flex items-center gap-1"><MapPin size={15} aria-hidden="true" /> {enchere.quartier}, {enchere.ville}</span>
-                  {enchere.numero && <span style={{ color: 'var(--txt3)' }}>Réf. {String(enchere.numero).padStart(5, '0')}</span>}
-                </p>
-              </div>
-
-              {/* DESCRIPTION */}
-              {enchere.description && (
-                <section>
-                  <h2 className="font-extrabold mb-1.5" style={{ color: 'var(--txt)' }}>Description</h2>
-                  <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--txt2)' }}>{enchere.description}</p>
-                </section>
-              )}
-
-            </div>
           </div>
 
-          <div className="flex flex-col gap-5">
+          {/* 3. CARTE PRIX : a droite sur ordinateur, apres les photos sur mobile */}
+          <div className="md:col-start-2 md:row-start-1 md:row-span-4 md:sticky md:top-24">
             {/* CARTE D'ACTION : prix, chrono, offres, formulaire */}
             <section className="rounded-2xl p-5 sm:p-6" style={{ backgroundColor: 'var(--card)', border: '1px solid var(--bd)' }} aria-label="Offre">
               <div className="flex items-start justify-between gap-3">
@@ -308,6 +290,30 @@ export default function DetailEncherePage() {
                 </button>
               )}
             </section>
+
+          </div>
+
+          {/* 4. VENDEUR ET 5. HISTORIQUE (sous les photos) */}
+          <div className="md:col-start-1 flex flex-col gap-5">
+            {/* VENDEUR */}
+            <Link
+              href={`/profil-public/${enchere.vendeur_id}?nom=${encodeURIComponent(enchere.nom)}&prenom=${encodeURIComponent(enchere.prenom)}`}
+              className="flex items-center gap-3 rounded-2xl p-4 hover:opacity-90 transition"
+              style={{ backgroundColor: 'var(--card)', border: '1px solid var(--bd)' }}
+            >
+              <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{ backgroundColor: 'var(--or)' }}>
+                {enchere.prenom?.[0]}{enchere.nom?.[0]}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold" style={{ color: 'var(--txt2)' }}>Vendu par</p>
+                <p className="font-bold truncate" style={{ color: 'var(--txt)' }}>{enchere.prenom} {enchere.nom}</p>
+                <p className="flex items-center gap-1 text-xs" style={{ color: 'var(--txt2)' }}>
+                  <Star size={12} fill="currentColor" aria-hidden="true" style={{ color: 'var(--or)' }} />
+                  {Number(enchere.note_moyenne) > 0 ? Number(enchere.note_moyenne).toFixed(1) : 'Pas encore noté'}
+                </p>
+              </div>
+              <span className="text-sm font-semibold inline-flex items-center gap-1" style={{ color: 'var(--bord)' }}>Profil <ChevronRight size={16} aria-hidden="true" /></span>
+            </Link>
 
             {/* HISTORIQUE */}
             <section>
