@@ -130,3 +130,42 @@ body {
   background-color: #FFFFFF !important;
   color: #0E0A08 !important;
 }
+
+/* ===== Accueil Dieulo ===== */
+.dl-accueil { font-family: 'Sora', system-ui, sans-serif; }
+.dl-titre { font-size: clamp(2.4rem, 5.6vw, 4.25rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; max-width: 13ch; }
+.dl-h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 0 1.6rem; border-radius: 999px; font-weight: 700; transition: transform .15s, opacity .15s; }
+.dl-btn:hover { opacity: .92; }
+.dl-btn:active { transform: scale(.98); }
+.dl-btn-ligne { border: 2px solid; background: transparent; }
+.dl-btn:focus-visible, .dl-porte:focus-visible, .dl-carte:focus-visible, .dl-rond:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* La calebasse : le bol du logo, rempli des photos des dons */
+.dl-calebasse { position: relative; width: min(100%, 460px); aspect-ratio: 1 / 0.9; margin-inline: auto; }
+.dl-bol { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; border-radius: 0 0 999px 999px; }
+.dl-photos { position: absolute; inset: 0 0 50% 0; }
+.dl-rond { position: absolute; display: block; overflow: hidden; border-radius: 999px; border: 5px solid var(--bg); box-shadow: 0 0 0 1px var(--bd); }
+.dl-rond-0 { width: 46%; aspect-ratio: 1; left: 27%; bottom: -14%; z-index: 2; }
+.dl-rond-1 { width: 34%; aspect-ratio: 1; left: 2%; bottom: -6%; z-index: 1; }
+.dl-rond-2 { width: 34%; aspect-ratio: 1; right: 2%; bottom: 4%; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .dl-rond { animation: dl-tombe .7s cubic-bezier(.2,.8,.2,1.15) both; }
+  .dl-rond-1 { animation-delay: .12s; } .dl-rond-2 { animation-delay: .24s; } .dl-rond-0 { animation-delay: .36s; }
+  @keyframes dl-tombe { from { transform: translateY(-70%); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* Deux portes */
+.dl-porte { display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem; border-radius: 1.5rem; min-height: 120px; transition: transform .15s; }
+.dl-porte:hover { transform: translateY(-2px); }
+.dl-porte-icone { flex: none; width: 64px; height: 64px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+
+/* Rail de cartes : defile au doigt sur mobile, grille sur grand ecran */
+.dl-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+.dl-rail > * { scroll-snap-align: start; }
+@media (min-width: 640px) { .dl-rail { grid-auto-columns: 42%; } }
+@media (min-width: 1024px) { .dl-rail { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; } }
+.dl-carte { display: block; padding: .6rem; border-radius: 1.1rem; }
+.dl-carte img { transition: transform .3s; }
+.dl-carte:hover img { transform: scale(1.03); }
+.dl-num { flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
