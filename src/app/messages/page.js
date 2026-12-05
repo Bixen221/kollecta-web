@@ -31,7 +31,7 @@ export default function MessagesPage() {
   return (
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
-        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>💬 Messages</h1>
+        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Messages</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Vos conversations</p>
 
         {loading ? (
@@ -66,7 +66,7 @@ export default function MessagesPage() {
                   </div>
                   {conv.entite_titre && (
                     <p className="text-xs font-semibold truncate mb-0.5" style={{ color: 'var(--or)' }}>
-                      {conv.entite_type === 'don' ? '🎁' : '🔨'} {conv.entite_titre}
+                      {conv.entite_titre}
                       {conv.entite_numero && ` · ID: #${String(conv.entite_numero).padStart(5, '0')}`}
                     </p>
                   )}

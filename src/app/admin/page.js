@@ -151,7 +151,7 @@ export default function AdminPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-extrabold" style={{ color: 'var(--txt)' }}>🛠 Tableau de bord</h1>
+            <h1 className="text-3xl font-extrabold" style={{ color: 'var(--txt)' }}>Tableau de bord</h1>
             <p className="text-sm mt-1" style={{ color: 'var(--txt2)' }}>Bienvenue, {user.prenom}</p>
           </div>
           <button
@@ -190,7 +190,7 @@ export default function AdminPage() {
               className="hover-surface flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold border transition"
               style={{ borderColor: 'var(--bd)', color: 'var(--txt2)' }}
             >
-              <Download size={15} /> Exporter enchères
+              <Download size={15} /> Exporter ventes
             </button>
           </div>
         )}
@@ -206,7 +206,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
               <KpiCard icon={Users}  label="Nouveaux membres" value={stats.nouveaux_users_7j} />
               <KpiCard icon={Gift}   label="Nouveaux dons"    value={stats.nouveaux_dons_7j} />
-              <KpiCard icon={Hammer} label="Nouvelles enchères" value={stats.nouvelles_encheres_7j} />
+              <KpiCard icon={Hammer} label="Nouvelles ventes" value={stats.nouvelles_encheres_7j} />
             </div>
 
             {/* VUE D'ENSEMBLE */}
@@ -214,7 +214,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
               <KpiCard icon={Users}  label="Utilisateurs"     value={stats.total_users} />
               <KpiCard icon={Gift}   label="Dons actifs"      value={stats.dons_actifs} sous={`${stats.total_dons} au total`} />
-              <KpiCard icon={Hammer} label="Enchères en cours" value={stats.encheres_en_cours} sous={`${stats.total_encheres} au total`} />
+              <KpiCard icon={Hammer} label="Ventes en cours" value={stats.encheres_en_cours} sous={`${stats.total_encheres} au total`} />
             </div>
 
             {/* SANTE DE LA PLATEFORME */}
@@ -232,17 +232,17 @@ export default function AdminPage() {
                 value={`${stats.resa_confirmees} ✓ / ${stats.resa_annulees} ✗`}
                 sous="Confirmées vs annulées"
               />
-              <KpiCard icon={Star} label="Note moyenne globale" value={`⭐ ${stats.note_moyenne_globale}`} />
+              <KpiCard icon={Star} label="Note moyenne globale" value={`${stats.note_moyenne_globale}`} />
             </div>
 
             {/* ENCHERES */}
-            <p className="text-xs font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--txt3)' }}>Enchères</p>
+            <p className="text-xs font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--txt3)' }}>Ventes</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <KpiCard
                 icon={Hammer}
                 label="Volume en cours"
                 value={`${stats.volume_encheres_cours?.toLocaleString()} FCFA`}
-                sous="Somme des offres actuelles sur enchères actives"
+                sous="Somme des offres actuelles sur ventes actives"
               />
               <KpiCard icon={Hammer} label="Réservations totales" value={stats.total_reservations} />
             </div>
@@ -274,7 +274,7 @@ export default function AdminPage() {
                 icon={MessageCircle}
                 label="Conversations"
                 value={stats.total_conversations}
-                sous={`${stats.conversations_dons} dons · ${stats.conversations_encheres} enchères`}
+                sous={`${stats.conversations_dons} dons · ${stats.conversations_encheres} ventes`}
               />
               <KpiCard icon={MessageCircle} label="Messages totaux" value={stats.total_messages} sous={`${stats.nouveaux_messages_7j} sur 7 jours`} />
               <KpiCard icon={MessageCircle} label="Messages non lus" value={stats.messages_non_lus} />
@@ -318,7 +318,7 @@ export default function AdminPage() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-bold" style={{ color: 'var(--txt)' }}>{u.prenom} {u.nom}</p>
                         <p className="text-xs" style={{ color: 'var(--txt2)' }}>{u.whatsapp} · {u.quartier}, {u.ville}</p>
-                        <p className="text-xs" style={{ color: 'var(--txt3)' }}>{u.nb_dons} dons · ⭐ {u.note_moyenne}</p>
+                        <p className="text-xs" style={{ color: 'var(--txt3)' }}>{u.nb_dons} dons · {u.note_moyenne}</p>
                       </div>
                       <button
                         onClick={() => verifierUser(u)}
@@ -352,7 +352,7 @@ export default function AdminPage() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-bold" style={{ color: 'var(--txt)' }}>{annonce.titre}</p>
                         <p className="text-xs" style={{ color: 'var(--txt2)' }}>
-                          {annonce.categorie_annonce === 'don' ? '🎁 Don' : '🔨 Enchère'} · {annonce.prenom} {annonce.nom} · {new Date(annonce.cree_le).toLocaleDateString('fr-SN')}
+                          {annonce.categorie_annonce === 'don' ? 'Don' : 'Vente'} · {annonce.prenom} {annonce.nom} · {new Date(annonce.cree_le).toLocaleDateString('fr-SN')}
                         </p>
                       </div>
                       <button

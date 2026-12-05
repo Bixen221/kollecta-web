@@ -1,9 +1,9 @@
 export const metadata = {
-  title: "Enchères — Dieulo | Misez sur les meilleures offres au Sénégal",
-  description: "Participez à des enchères en temps réel sur Dieulo. Vendez ou achetez au meilleur prix dans la communauté sénégalaise.",
+  title: "Vider — Dieulo | Achetez au meilleur prix au Sénégal",
+  description: "Achetez et videz vos affaires en temps réel sur Dieulo. Vendez ou achetez au meilleur prix dans la communauté sénégalaise.",
   openGraph: {
-    title: "Enchères en direct — Dieulo",
-    description: "Misez sur les meilleures offres au Sénégal.",
+    title: "Vider — ventes en direct sur Dieulo",
+    description: "Achetez au meilleur prix au Sénégal.",
     type: "website",
   },
 };

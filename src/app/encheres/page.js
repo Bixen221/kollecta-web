@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '@/services/api';
+import Icone from '@/components/Icone';
 
 const getTempsRestant = (fin_le) => {
   const diff = new Date(fin_le) - new Date();
@@ -91,8 +92,8 @@ export default function EncheresPage() {
   return (
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>🔨 Enchères</h1>
-        <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Misez sur les meilleures offres</p>
+        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Vider</h1>
+        <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Achetez au meilleur prix</p>
 
         <div className="flex items-center gap-2 mb-4 flex-wrap w-full sm:max-w-2xl sm:flex-nowrap">
           <div
@@ -102,7 +103,7 @@ export default function EncheresPage() {
             <Search size={16} style={{ color: 'var(--txt3)' }} />
             <input
               type="text"
-              placeholder="Rechercher une enchère..."
+              placeholder="Rechercher une vente..."
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
               className="flex-1 min-w-0 outline-none bg-transparent text-sm"
@@ -210,7 +211,7 @@ export default function EncheresPage() {
           <p style={{ color: 'var(--txt2)' }}>Chargement...</p>
         ) : encheresFiltrees.length === 0 ? (
           <p style={{ color: 'var(--txt2)' }}>
-            {recherche ? `Aucun résultat pour "${recherche}"` : 'Aucune enchère disponible.'}
+            {recherche ? `Aucun résultat pour "${recherche}"` : 'Aucune vente disponible.'}
           </p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
@@ -226,17 +227,17 @@ export default function EncheresPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={e.photos[0]} alt={e.titre} className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-5xl">📦</span>
+                    <Icone nom="objet" className="text-5xl" />
                   )}
                   <span
                     className="absolute top-3 left-3 text-white text-xs font-bold px-2.5 py-1 rounded-full"
                     style={{ backgroundColor: estReellementTerminee(e) ? 'var(--txt3)' : (e.statut === 'en_cours' ? 'var(--bord)' : 'var(--txt3)') }}
                   >
-                    {estReellementTerminee(e) ? 'Terminée' : (e.statut === 'en_cours' ? '🔴 EN DIRECT' : 'À venir')}
+                    {estReellementTerminee(e) ? 'Terminée' : (e.statut === 'en_cours' ? 'EN DIRECT' : 'À venir')}
                   </span>
                   {!estReellementTerminee(e) && e.statut === 'en_cours' && (
                     <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-full">
-                      ⏱ {getTempsRestant(e.fin_le)}
+                      {getTempsRestant(e.fin_le)}
                     </span>
                   )}
                 </div>
@@ -248,7 +249,7 @@ export default function EncheresPage() {
                       <p className="font-extrabold text-lg" style={{ color: 'var(--bord)' }}>
                         {e.offre_actuelle?.toLocaleString()} FCFA
                       </p>
-                      <p className="text-xs" style={{ color: 'var(--txt2)' }}>🙋 {e.nb_offres} enchères</p>
+                      <p className="text-xs" style={{ color: 'var(--txt2)' }}>{e.nb_offres} offres</p>
                     </div>
                   </div>
                 </div>

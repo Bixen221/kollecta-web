@@ -7,6 +7,7 @@ import { ArrowLeft, X, Camera } from 'lucide-react';
 import api from '@/services/api';
 import { compresserImage } from '@/utils/compresserImage';
 import { useAuth } from '@/context/AuthContext';
+import Icone from '@/components/Icone';
 
 const API_URL = 'https://kollecta-backend.onrender.com/api';
 
@@ -98,7 +99,7 @@ export default function PublierDonPage() {
           <ArrowLeft size={16} /> Retour
         </Link>
 
-        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>🎁 Publier un don</h1>
+        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>Publier un don</h1>
         <p className="text-sm mb-8" style={{ color: 'var(--txt2)' }}>Partagez avec la communauté Dieulo</p>
 
         {erreur && (
@@ -113,7 +114,7 @@ export default function PublierDonPage() {
           <div className="rounded-2xl border p-5" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}>
             <p className="text-xs font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--txt2)' }}>Type de don *</p>
             <div className="grid grid-cols-2 gap-3">
-              {[['nourriture', '🍱', 'Nourriture'], ['materiel', '📦', 'Matériel']].map(([val, emoji, label]) => (
+              {[['nourriture', 'repas', 'Nourriture'], ['materiel', 'objet', 'Matériel']].map(([val, emoji, label]) => (
                 <button
                   key={val}
                   type="button"
@@ -124,7 +125,7 @@ export default function PublierDonPage() {
                     backgroundColor: form.type === val ? 'var(--orl)' : 'var(--card2)',
                   }}
                 >
-                  <span className="text-2xl">{emoji}</span>
+                  <Icone nom={emoji} className="text-2xl" />
                   <span className="text-sm font-bold" style={{ color: form.type === val ? 'var(--or)' : 'var(--txt2)' }}>{label}</span>
                 </button>
               ))}
@@ -231,7 +232,7 @@ export default function PublierDonPage() {
                     color: form.urgent ? '#CC2222' : 'var(--txt2)',
                   }}
                 >
-                  {form.urgent ? '🚨 Oui, urgent' : 'Non urgent'}
+                  {form.urgent ? 'Oui, urgent' : 'Non urgent'}
                 </button>
               </div>
             </div>

@@ -49,7 +49,7 @@ export default function PublierPage() {
             <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--orl)' }}>
               <Hammer size={28} style={{ color: 'var(--or)' }} />
             </div>
-            <h2 className="text-lg font-bold mb-1" style={{ color: 'var(--txt)' }}>Enchère</h2>
+            <h2 className="text-lg font-bold mb-1" style={{ color: 'var(--txt)' }}>Vente</h2>
             <p className="text-sm text-center" style={{ color: 'var(--txt2)' }}>Vendez au meilleur prix en temps réel</p>
           </Link>
         </div>

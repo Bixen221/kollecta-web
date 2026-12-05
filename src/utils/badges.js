@@ -7,13 +7,13 @@ export function getBadgeMembre(user) {
     : 999;
 
   if (nbDons >= 5 && note >= 4.5) {
-    return { label: 'Membre de confiance', emoji: '🏆', couleur: 'var(--or)', bg: 'var(--orl)' };
+    return { label: 'Membre de confiance', emoji: 'trophee', couleur: 'var(--or)', bg: 'var(--orl)' };
   }
   if (nbDons >= 2) {
-    return { label: 'Membre actif', emoji: '⭐', couleur: 'var(--gr)', bg: 'var(--grl)' };
+    return { label: 'Membre actif', emoji: 'etoile', couleur: 'var(--gr)', bg: 'var(--grl)' };
   }
   if (joursDepuisInscription <= 30) {
-    return { label: 'Nouveau membre', emoji: '🌱', couleur: 'var(--bleuh)', bg: 'rgba(38,99,235,0.1)' };
+    return { label: 'Nouveau membre', emoji: 'pousse', couleur: 'var(--bleuh)', bg: 'rgba(38,99,235,0.1)' };
   }
   return null;
 }

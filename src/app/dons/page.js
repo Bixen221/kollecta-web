@@ -8,6 +8,7 @@ import { useReservations } from '@/context/ReservationsContext';
 import { useAuth } from '@/context/AuthContext';
 import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
+import Icone from '@/components/Icone';
 
 export default function DonsPage() {
   const [dons,       setDons]       = useState([]);
@@ -75,7 +76,7 @@ export default function DonsPage() {
   return (
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>🎁 Dons</h1>
+        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Dons</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Trouvez un don près de chez vous</p>
 
         <div className="flex items-center gap-2 mb-4 w-full sm:max-w-md">
@@ -179,7 +180,7 @@ export default function DonsPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-5xl">{don.type === 'nourriture' ? '🍱' : '📦'}</span>
+                      <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-5xl" />
                     )}
                     {reserve && (
                       <span className="absolute top-3 right-3 text-white text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: 'var(--gr)' }}>
@@ -188,7 +189,7 @@ export default function DonsPage() {
                     )}
                     {don.urgent && (
                       <span className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">
-                        🚨 Urgent
+                        Urgent
                       </span>
                     )}
                     {!reserve && don.quantite_dispo <= 0 && (

@@ -77,7 +77,7 @@ export default function ConversationPage() {
           </h2>
           {conversation?.entite_titre && (
             <p className="text-xs truncate" style={{ color: 'var(--or)' }}>
-              {conversation.entite_type === 'don' ? '🎁' : '🔨'} {conversation.entite_titre}
+              {conversation.entite_titre}
               {conversation.entite_numero && ` · ID: #${String(conversation.entite_numero).padStart(5, '0')}`}
             </p>
           )}

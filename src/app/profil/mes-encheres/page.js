@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Trophy, TrendingDown, Clock } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import Icone from '@/components/Icone';
 
 export default function MesEncheresPage() {
   const { user, loading: authLoading } = useAuth();
@@ -47,9 +48,9 @@ export default function MesEncheresPage() {
   const courante = listes[onglet] || [];
 
   const getBadge = (e) => {
-    if (estEnCours(e)) return { label: '⏱ En cours', couleur: 'var(--or)', bg: 'var(--orl)' };
-    if (estGagnee(e))  return { label: '🏆 Remportée', couleur: 'var(--gr)', bg: 'var(--grl)' };
-    return { label: '❌ Perdue', couleur: '#CC2222', bg: '#FDE8EB' };
+    if (estEnCours(e)) return { label: 'En cours', couleur: 'var(--or)', bg: 'var(--orl)' };
+    if (estGagnee(e))  return { label: 'Remportée', couleur: 'var(--gr)', bg: 'var(--grl)' };
+    return { label: 'Perdue', couleur: '#CC2222', bg: '#FDE8EB' };
   };
 
   return (
@@ -59,7 +60,7 @@ export default function MesEncheresPage() {
           <ArrowLeft size={16} /> Retour
         </Link>
 
-        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>🔨 Mes enchères</h1>
+        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>Mes ventes</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>
           {gagnees.length} remportées · {perdues.length} perdues · {enCours.length} en cours
         </p>
@@ -104,7 +105,7 @@ export default function MesEncheresPage() {
         {loading ? (
           <p style={{ color: 'var(--txt2)' }}>Chargement...</p>
         ) : courante.length === 0 ? (
-          <p style={{ color: 'var(--txt2)' }}>Aucune enchère ici.</p>
+          <p style={{ color: 'var(--txt2)' }}>Aucune vente ici.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {courante.map((e) => {
@@ -121,7 +122,7 @@ export default function MesEncheresPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={e.photos[0]} alt={e.titre} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-4xl">📦</span>
+                      <Icone nom="objet" className="text-4xl" />
                     )}
                     <span
                       className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full"

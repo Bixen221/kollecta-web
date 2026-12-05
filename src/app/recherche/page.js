@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import api from '@/services/api';
+import Icone from '@/components/Icone';
 
 function RecherchePageContent() {
   const searchParams = useSearchParams();
@@ -71,13 +72,13 @@ function RecherchePageContent() {
 
   const totalResultats = donsFiltres.length + encheresFiltrees.length;
   const afficherDons     = filtre === 'Tout' || filtre === 'Dons';
-  const afficherEncheres = filtre === 'Tout' || filtre === 'Enchères';
+  const afficherEncheres = filtre === 'Tout' || filtre === 'Vider';
 
   return (
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>🔍 Recherche</h1>
-        <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Cherchez parmi les dons et les enchères</p>
+        <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Recherche</h1>
+        <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Cherchez parmi les dons et les ventes</p>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2 mb-6 max-w-xl">
           <div
@@ -87,7 +88,7 @@ function RecherchePageContent() {
             <Search size={16} style={{ color: 'var(--txt3)' }} />
             <input
               type="text"
-              placeholder="Rechercher un don ou une enchère..."
+              placeholder="Rechercher un don ou une vente..."
               value={requete}
               onChange={(e) => handleChange(e.target.value)}
               className="flex-1 outline-none bg-transparent text-sm"
@@ -105,7 +106,7 @@ function RecherchePageContent() {
 
         {q && totalResultats > 0 && (
           <div className="flex gap-2 mb-8 flex-wrap">
-            {['Tout', 'Dons', 'Enchères'].map((f) => (
+            {['Tout', 'Dons', 'Vider'].map((f) => (
               <button
                 key={f}
                 onClick={() => setFiltre(f)}
@@ -116,7 +117,7 @@ function RecherchePageContent() {
                   color: filtre === f ? 'white' : 'var(--txt2)',
                 }}
               >
-                {f === 'Dons' ? `Dons (${donsFiltres.length})` : f === 'Enchères' ? `Enchères (${encheresFiltrees.length})` : `Tout (${totalResultats})`}
+                {f === 'Dons' ? `Dons (${donsFiltres.length})` : f === 'Vider' ? `Vider (${encheresFiltrees.length})` : `Tout (${totalResultats})`}
               </button>
             ))}
           </div>
@@ -133,7 +134,7 @@ function RecherchePageContent() {
             {afficherDons && donsFiltres.length > 0 && (
               <div className="mb-10">
                 <h2 className="text-lg font-extrabold mb-4" style={{ color: 'var(--txt)' }}>
-                  🎁 Dons ({donsFiltres.length})
+                  Dons ({donsFiltres.length})
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {donsFiltres.map((don) => (
@@ -151,7 +152,7 @@ function RecherchePageContent() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                         ) : (
-                          <span className="text-4xl">{don.type === 'nourriture' ? '🍱' : '📦'}</span>
+                          <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-4xl" />
                         )}
                       </div>
                       <div className="p-4">
@@ -167,7 +168,7 @@ function RecherchePageContent() {
             {afficherEncheres && encheresFiltrees.length > 0 && (
               <div>
                 <h2 className="text-lg font-extrabold mb-4" style={{ color: 'var(--txt)' }}>
-                  🔨 Enchères ({encheresFiltrees.length})
+                  Ventes ({encheresFiltrees.length})
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {encheresFiltrees.map((e) => (
@@ -182,7 +183,7 @@ function RecherchePageContent() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={e.photos[0]} alt={e.titre} className="w-full h-full object-cover" />
                         ) : (
-                          <span className="text-4xl">📦</span>
+                          <Icone nom="objet" className="text-4xl" />
                         )}
                       </div>
                       <div className="p-4">

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Gift, Gavel, MapPin, Clock, Package, Utensils, Plus, AlertCircle, Pencil } from 'lucide-react';
+import { Gift, Tag, MapPin, Clock, Package, Utensils, Plus, AlertCircle, Pencil } from 'lucide-react';
 import api from '@/services/api';
 import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
+import Icone from '@/components/Icone';
 
 function tempsRestant(fin) {
   const ms = new Date(fin) - new Date();
@@ -92,7 +93,7 @@ export default function Accueil() {
             Donne ce qui dort chez toi. Prends ce dont tu as besoin.
           </h1>
           <p className="mt-6 text-lg leading-relaxed max-w-[34rem]" style={{ color: 'var(--txt2)' }}>
-            Nourriture, vêtements, objets de la maison : à Dakar et partout au Sénégal, des voisins les donnent gratuitement ou les vendent aux enchères.
+            Nourriture, vêtements, objets de la maison : à Dakar et partout au Sénégal, des voisins les donnent gratuitement ou les vendent.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <Link href="/dons" className="dl-btn" style={{ backgroundColor: 'var(--bord)', color: '#FFFFFF' }}>
@@ -121,7 +122,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* DEUX PORTES : don gratuit ou enchère */}
+      {/* DEUX PORTES : don gratuit ou vente */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 grid gap-4 md:grid-cols-2">
         <Link href="/dons" className="dl-porte" style={{ backgroundColor: 'var(--grl)', color: 'var(--txt)' }}>
           <span className="dl-porte-icone" style={{ backgroundColor: 'var(--gr)' }}><Gift size={30} color="#FFFFFF" aria-hidden="true" /></span>
@@ -131,9 +132,9 @@ export default function Accueil() {
           </span>
         </Link>
         <Link href="/encheres" className="dl-porte" style={{ backgroundColor: 'var(--bordl)', color: 'var(--txt)' }}>
-          <span className="dl-porte-icone" style={{ backgroundColor: 'var(--bord)' }}><Gavel size={30} color="#FFFFFF" aria-hidden="true" /></span>
+          <span className="dl-porte-icone" style={{ backgroundColor: 'var(--bord)' }}><Tag size={30} color="#FFFFFF" aria-hidden="true" /></span>
           <span>
-            <span className="block text-2xl font-extrabold">Enchères</span>
+            <span className="block text-2xl font-extrabold">Vider</span>
             <span className="block mt-1" style={{ color: 'var(--txt2)' }}>Payant. La meilleure offre remporte l&apos;objet à la fin du temps.</span>
           </span>
         </Link>
@@ -205,22 +206,22 @@ export default function Accueil() {
       {/* ENCHERES EN COURS */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
         <div className="flex items-end justify-between gap-4 mb-6">
-          <h2 className="dl-h2" style={{ color: 'var(--txt)' }}>Enchères en cours</h2>
+          <h2 className="dl-h2" style={{ color: 'var(--txt)' }}>Ventes en cours</h2>
           <Link href="/encheres" className="font-semibold text-sm underline underline-offset-4 shrink-0" style={{ color: 'var(--bord)' }}>
-            Toutes les enchères
+            Toutes les ventes
           </Link>
         </div>
 
         {chargement ? (
-          <p style={{ color: 'var(--txt2)' }}>Chargement des enchères…</p>
+          <p style={{ color: 'var(--txt2)' }}>Chargement des ventes…</p>
         ) : encheres.length === 0 ? (
           <div className="rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6" style={{ backgroundColor: 'var(--card)' }}>
             <div>
-              <p className="text-xl font-bold" style={{ color: 'var(--txt)' }}>Aucune enchère en cours pour l&apos;instant.</p>
+              <p className="text-xl font-bold" style={{ color: 'var(--txt)' }}>Aucune vente en cours pour l&apos;instant.</p>
               <p className="mt-1" style={{ color: 'var(--txt2)' }}>Mets en vente un objet que tu n&apos;utilises plus : les mises arrivent pendant la durée que tu choisis.</p>
             </div>
             <Link href="/publier/enchere" className="dl-btn shrink-0" style={{ backgroundColor: 'var(--bord)', color: '#FFFFFF' }}>
-              <Gavel size={20} aria-hidden="true" /> Lancer une enchère
+              <Tag size={20} aria-hidden="true" /> Vider un objet
             </Link>
           </div>
         ) : (

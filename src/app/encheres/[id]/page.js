@@ -8,6 +8,7 @@ import BoutonPartager from '@/components/BoutonPartager';
 import { io } from 'socket.io-client';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import Icone from '@/components/Icone';
 
 const API_URL = 'https://kollecta-backend.onrender.com';
 
@@ -121,7 +122,7 @@ export default function DetailEncherePage() {
   if (!enchere) {
     return (
       <main className="flex items-center justify-center" style={{ minHeight: 'calc(100vh - 73px)', backgroundColor: 'var(--bg)' }}>
-        <p style={{ color: 'var(--txt2)' }}>Cette enchère n'existe pas ou a été supprimée.</p>
+        <p style={{ color: 'var(--txt2)' }}>Cette vente n'existe pas ou a été supprimée.</p>
       </main>
     );
   }
@@ -137,9 +138,9 @@ export default function DetailEncherePage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-center justify-between mb-6">
           <Link href="/encheres" className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-70" style={{ color: 'var(--txt2)' }}>
-            <ArrowLeft size={16} /> Retour aux enchères
+            <ArrowLeft size={16} /> Retour aux ventes
           </Link>
-          <BoutonPartager titre={enchere?.titre} texte={`Découvrez cette enchère sur Dieulo : ${enchere?.titre}`} />
+          <BoutonPartager titre={enchere?.titre} texte={`Découvrez cette vente sur Dieulo : ${enchere?.titre}`} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -152,11 +153,11 @@ export default function DetailEncherePage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photos[photoActive]} alt={enchere.titre} className="w-full h-full object-cover" />
               ) : (
-                <span className="text-7xl">📦</span>
+                <Icone nom="objet" className="text-7xl" />
               )}
               {estEnCours && (
                 <span className="absolute top-3 left-3 text-white text-xs font-bold px-3 py-1.5 rounded-full" style={{ backgroundColor: 'var(--bord)' }}>
-                  🔴 EN DIRECT
+                  EN DIRECT
                 </span>
               )}
             </div>
@@ -192,7 +193,7 @@ export default function DetailEncherePage() {
                 style={{ backgroundColor: temps.urgent ? '#FDE8EB' : 'var(--card2)', borderColor: temps.urgent ? 'var(--bord)' : 'var(--bd)' }}
               >
                 <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--txt2)' }}>Temps restant</p>
-                <p className="text-3xl font-extrabold" style={{ color: temps.urgent ? '#CC2222' : 'var(--or)' }}>⏱ {temps.texte}</p>
+                <p className="text-3xl font-extrabold" style={{ color: temps.urgent ? '#CC2222' : 'var(--or)' }}>{temps.texte}</p>
               </div>
             )}
 
@@ -203,11 +204,11 @@ export default function DetailEncherePage() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--txt2)' }}>Offre actuelle</p>
                 <p className="text-3xl font-extrabold" style={{ color: 'var(--bord)' }}>{enchere.offre_actuelle?.toLocaleString()} FCFA</p>
-                <p className="text-xs mt-1" style={{ color: 'var(--txt2)' }}>🙋 {enchere.nb_offres} enchères</p>
+                <p className="text-xs mt-1" style={{ color: 'var(--txt2)' }}>{enchere.nb_offres} offres</p>
               </div>
               {estGagnant && estEnCours && (
                 <span className="px-3 py-2 rounded-xl text-xs font-bold border" style={{ backgroundColor: 'var(--orl)', borderColor: 'var(--or)', color: 'var(--or)' }}>
-                  🏆 Vous menez !
+                  Vous menez !
                 </span>
               )}
             </div>
@@ -258,21 +259,21 @@ export default function DetailEncherePage() {
                   disabled={placing}
                   className="btn-action px-6 py-3 rounded-xl font-bold text-white transition disabled:opacity-60"
                 >
-                  {placing ? '...' : '🔨 Enchérir'}
+                  {placing ? '...' : 'Faire une offre'}
                 </button>
               </div>
             )}
 
             {estVendeur && (
               <div className="px-4 py-4 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt2)' }}>
-                Ceci est votre enchère
+                Ceci est votre vente
               </div>
             )}
 
             {!estVendeur && estTerminee && estGagnant && (
               <div className="flex flex-col gap-3">
                 <div className="px-4 py-4 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--orl)', color: 'var(--or)' }}>
-                  🏆 Félicitations, vous avez remporté cette enchère !
+                  Félicitations, vous avez remporté cette vente !
                 </div>
                 <button
                   onClick={handleContacter}

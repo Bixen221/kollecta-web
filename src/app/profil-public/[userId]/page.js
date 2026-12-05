@@ -5,6 +5,7 @@ import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Star } from 'lucide-react';
 import api from '@/services/api';
+import Icone from '@/components/Icone';
 
 export default function ProfilPublicPage() {
   const { userId } = useParams();
@@ -98,7 +99,7 @@ export default function ProfilPublicPage() {
                   return (
                     <div key={note} className="flex items-center gap-2 mb-2">
                       <span className="text-xs w-3" style={{ color: 'var(--txt2)' }}>{note}</span>
-                      <span className="text-xs">⭐</span>
+                      <Icone nom="etoile" className="text-xs" />
                       <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bd)' }}>
                         <div className="h-full rounded-full" style={{ width: `${pourcent}%`, backgroundColor: 'var(--or)' }} />
                       </div>
@@ -163,7 +164,7 @@ export default function ProfilPublicPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-3xl">{don.type === 'nourriture' ? '🍱' : '📦'}</span>
+                      <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-3xl" />
                     )}
                     <span
                       className="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full"
@@ -189,13 +190,13 @@ export default function ProfilPublicPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={enchere.photos[0]} alt={enchere.titre} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-3xl">📦</span>
+                      <Icone nom="objet" className="text-3xl" />
                     )}
                     <span
                       className="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full text-white"
                       style={{ backgroundColor: 'var(--bord)' }}
                     >
-                      Enchère
+                      Vente
                     </span>
                   </div>
                   <div className="p-2.5">

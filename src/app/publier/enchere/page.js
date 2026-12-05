@@ -111,7 +111,7 @@ export default function PublierEncherePage() {
           <ArrowLeft size={16} /> Retour
         </Link>
 
-        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>🔨 Lancer une enchère</h1>
+        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>Vider un objet</h1>
         <p className="text-sm mb-8" style={{ color: 'var(--txt2)' }}>Vendez au meilleur prix sur Dieulo</p>
 
         {erreur && (
@@ -213,12 +213,12 @@ export default function PublierEncherePage() {
               />
               <span className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>FCFA</span>
             </div>
-            <p className="text-xs mt-2" style={{ color: 'var(--txt3)' }}>Les enchérisseurs devront proposer un montant supérieur</p>
+            <p className="text-xs mt-2" style={{ color: 'var(--txt3)' }}>Les acheteurs devront proposer un montant supérieur</p>
           </div>
 
           {/* DUREE */}
           <div className="rounded-2xl border p-5" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}>
-            <p className="text-xs font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--txt2)' }}>Durée de l'enchère</p>
+            <p className="text-xs font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--txt2)' }}>Durée de la vente</p>
             <div className="flex gap-2 flex-wrap mb-3">
               {DUREES.map(d => (
                 <button
@@ -238,7 +238,7 @@ export default function PublierEncherePage() {
             </div>
             <div className="rounded-lg p-3" style={{ backgroundColor: 'var(--orl)' }}>
               <p className="text-xs" style={{ color: 'var(--txt2)' }}>
-                ⏱ L'enchère se terminera dans <span className="font-bold" style={{ color: 'var(--or)' }}>{dureeSelectionnee?.label}</span>
+                La vente se terminera dans <span className="font-bold" style={{ color: 'var(--or)' }}>{dureeSelectionnee?.label}</span>
               </p>
             </div>
           </div>
@@ -270,7 +270,7 @@ export default function PublierEncherePage() {
             className="py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition disabled:opacity-60"
             style={{ backgroundColor: 'var(--bord)' }}
           >
-            {loading ? 'Publication...' : "🔨 Lancer l'enchère"}
+            {loading ? 'Publication...' : "Mettre en vente"}
           </button>
         </form>
       </div>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Trash2 } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import Icone from '@/components/Icone';
 
 export default function MesDonsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -54,7 +55,7 @@ export default function MesDonsPage() {
           <ArrowLeft size={16} /> Retour
         </Link>
 
-        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>🎁 Mes dons publiés</h1>
+        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>Mes dons publiés</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>{actifs.length} actifs · {clotures.length} complétés</p>
 
         <div className="flex gap-6 border-b mb-6" style={{ borderColor: 'var(--bd)' }}>
@@ -93,7 +94,7 @@ export default function MesDonsPage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-4xl">{don.type === 'nourriture' ? '🍱' : '📦'}</span>
+                        <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-4xl" />
                       )}
                     </div>
                   </Link>
@@ -124,7 +125,7 @@ export default function MesDonsPage() {
                       </>
                     ) : (
                       <span className="inline-block px-3 py-1 rounded-full text-xs font-bold" style={{ backgroundColor: 'var(--grl)', color: 'var(--gr)' }}>
-                        ✅ Don complété
+                        Don complété
                       </span>
                     )}
                   </div>

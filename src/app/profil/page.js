@@ -7,6 +7,7 @@ import { Star, MapPin, LogOut, Moon, Sun, Pencil, Gift, ClipboardList, Bell, Mes
 import { getBadgeMembre } from '@/utils/badges';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
+import Icone from '@/components/Icone';
 
 export default function ProfilPage() {
   const { user, loading, deconnexion } = useAuth();
@@ -52,14 +53,14 @@ export default function ProfilPage() {
             className="mt-3 px-3 py-1 rounded-full text-xs font-semibold"
             style={{ backgroundColor: 'var(--orl)', color: 'var(--or)' }}
           >
-            {user.verifie ? '✅ Compte vérifié' : '⏳ Non vérifié'} · Membre Dieulo
+            {user.verifie ? 'Compte vérifié' : 'Non vérifié'} · Membre Dieulo
           </span>
           {getBadgeMembre(user) && (
             <span
               className="mt-2 px-3 py-1 rounded-full text-xs font-bold"
               style={{ backgroundColor: getBadgeMembre(user).bg, color: getBadgeMembre(user).couleur }}
             >
-              {getBadgeMembre(user).emoji} {getBadgeMembre(user).label}
+              <Icone nom={getBadgeMembre(user).emoji} size={14} color="currentColor" /> {getBadgeMembre(user).label}
             </span>
           )}
         </div>
@@ -77,7 +78,7 @@ export default function ProfilPage() {
           </div>
           <div className="rounded-xl border p-4 text-center" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}>
             <p className="text-xl font-extrabold" style={{ color: 'var(--bord)' }}>0</p>
-            <p className="text-xs mt-1" style={{ color: 'var(--txt2)' }}>Enchères</p>
+            <p className="text-xs mt-1" style={{ color: 'var(--txt2)' }}>Ventes</p>
           </div>
         </div>
 
@@ -148,8 +149,8 @@ export default function ProfilPage() {
               <Hammer size={16} style={{ color: 'var(--txt)' }} />
             </div>
             <div className="flex-1 text-left">
-              <p className="text-sm font-semibold" style={{ color: 'var(--txt)' }}>Mes enchères</p>
-              <p className="text-xs" style={{ color: 'var(--txt2)' }}>Historique de mes enchères</p>
+              <p className="text-sm font-semibold" style={{ color: 'var(--txt)' }}>Mes ventes</p>
+              <p className="text-xs" style={{ color: 'var(--txt2)' }}>Historique de mes ventes</p>
             </div>
           </Link>
 

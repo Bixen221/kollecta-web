@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X, Gift, Hammer, User, Plus, Search, Bell, MessageCircle } from 'lucide-react';
+import { Menu, X, User, Plus, Search, Bell, MessageCircle } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useState as useStateReact, useEffect } from 'react';
@@ -55,8 +55,8 @@ export default function Header() {
   };
 
   const liens = [
-    { href: '/dons', label: 'Dons', icon: Gift },
-    { href: '/encheres', label: 'Enchères', icon: Hammer },
+    { href: '/dons', label: 'Dons' },
+    { href: '/encheres', label: 'Vider' },
   ];
 
   return (
@@ -70,7 +70,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">
-          {liens.map(({ href, label, icon: Icon }) => {
+          {liens.map(({ href, label }) => {
             const actif = pathname === href || pathname.startsWith(href + '/');
             return (
               <Link
@@ -79,7 +79,6 @@ export default function Header() {
                 className={`${actif ? '' : 'hover-bleu'} flex items-center gap-1.5 text-sm font-semibold transition px-3 py-1.5 rounded-lg`}
                 style={actif ? { color: 'var(--or)', backgroundColor: 'var(--orl)' } : undefined}
               >
-                <Icon size={16} />
                 {label}
               </Link>
             );
@@ -193,7 +192,7 @@ export default function Header() {
           <Search size={16} style={{ color: 'var(--txt3)' }} />
           <input
             type="text"
-            placeholder="Rechercher un don ou une enchère..."
+            placeholder="Rechercher un don ou une vente..."
             value={requete}
             onChange={(e) => handleChangeRequete(e.target.value)}
             className="flex-1 outline-none bg-transparent text-sm"
@@ -205,7 +204,7 @@ export default function Header() {
 
       {menuOuvert && (
         <div className="md:hidden border-t px-4 py-4 flex flex-col gap-3" style={{ borderColor: 'var(--bd)' }}>
-          {liens.map(({ href, label, icon: Icon }) => {
+          {liens.map(({ href, label }) => {
             const actif = pathname === href || pathname.startsWith(href + '/');
             return (
               <Link
@@ -215,7 +214,6 @@ export default function Header() {
                 className={`${actif ? '' : 'hover-contour'} flex items-center gap-2 text-sm font-semibold py-2 px-2 rounded-lg`}
                 style={actif ? { color: 'var(--or)', backgroundColor: 'var(--orl)' } : { color: 'var(--txt2)' }}
               >
-                <Icon size={18} />
                 {label}
               </Link>
             );

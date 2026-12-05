@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import Icone from '@/components/Icone';
 
 export default function MesReservationsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -33,12 +34,12 @@ export default function MesReservationsPage() {
 
   const getStatutLabel = (statut) => {
     const map = {
-      en_attente:          { label: '⏳ En attente',          color: 'var(--or)' },
-      contacte:            { label: '📱 Contacté',            color: '#22C55E' },
-      confirme_proprio:    { label: '✅ Proprio a confirmé',  color: '#22C55E' },
-      confirme_demandeur:  { label: '✅ Vous avez confirmé',  color: '#22C55E' },
-      cloture:             { label: '🎉 Don reçu',            color: 'var(--gr)' },
-      annule:              { label: '❌ Annulé',               color: '#FF6B6B' },
+      en_attente:          { label: 'En attente',          color: 'var(--or)' },
+      contacte:            { label: 'Contacté',            color: '#22C55E' },
+      confirme_proprio:    { label: 'Proprio a confirmé',  color: '#22C55E' },
+      confirme_demandeur:  { label: 'Vous avez confirmé',  color: '#22C55E' },
+      cloture:             { label: 'Don reçu',            color: 'var(--gr)' },
+      annule:              { label: 'Annulé',               color: '#FF6B6B' },
     };
     return map[statut] || { label: statut, color: 'var(--txt2)' };
   };
@@ -77,7 +78,7 @@ export default function MesReservationsPage() {
           <ArrowLeft size={16} /> Retour
         </Link>
 
-        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>📋 Mes réservations</h1>
+        <h1 className="text-2xl font-extrabold mb-1" style={{ color: 'var(--txt)' }}>Mes réservations</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>{enCours.length} en cours · {termines.length} complétées</p>
 
         <div className="flex gap-6 border-b mb-6 flex-wrap" style={{ borderColor: 'var(--bd)' }}>
@@ -114,7 +115,7 @@ export default function MesReservationsPage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={resa.photos[0]} alt={resa.titre} className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-3xl">{resa.type === 'nourriture' ? '🍱' : '📦'}</span>
+                        <Icone nom={resa.type === 'nourriture' ? 'repas' : 'objet'} className="text-3xl" />
                       )}
                     </div>
                   </Link>
@@ -125,7 +126,7 @@ export default function MesReservationsPage() {
 
                     {besoinConfirmation && (
                       <div className="rounded-lg p-3 mb-3" style={{ backgroundColor: 'var(--grl)' }}>
-                        <p className="text-xs font-semibold mb-2" style={{ color: 'var(--gr)' }}>✅ Avez-vous reçu ce don ?</p>
+                        <p className="text-xs font-semibold mb-2" style={{ color: 'var(--gr)' }}>Avez-vous reçu ce don ?</p>
                         <button
                           onClick={() => handleConfirmer(resa)}
                           className="w-full py-2 rounded-lg text-xs font-bold text-white"

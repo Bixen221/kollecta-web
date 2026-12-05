@@ -30,7 +30,7 @@ export default function ChoixLocalite({ localite, onChoisir, onPosition, onPlusT
   return (
     <div className="rounded-2xl p-6 sm:p-8 mb-6" style={{ backgroundColor: 'var(--card)', border: '2px solid var(--or)' }}>
       <h3 className="text-xl font-extrabold" style={{ color: 'var(--txt)' }}>Où es-tu ?</h3>
-      <p className="mt-1" style={{ color: 'var(--txt2)' }}>Pour te montrer d&apos;abord les dons et les enchères de ton quartier.</p>
+      <p className="mt-1" style={{ color: 'var(--txt2)' }}>Pour te montrer d&apos;abord les dons et les ventes de ton quartier.</p>
 
       <button type="button" onClick={parPosition} disabled={recherche} className="dl-btn mt-5 w-full sm:w-auto" style={{ backgroundColor: 'var(--gr)', color: '#FFFFFF' }}>
         {recherche ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <LocateFixed size={20} aria-hidden="true" />}

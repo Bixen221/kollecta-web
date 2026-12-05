@@ -6,16 +6,17 @@ import Link from 'next/link';
 import { ArrowLeft, Bell } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import Icone from '@/components/Icone';
 
 const TYPES_NOTIF = {
-  reservation:          { ico: '🎁', bg: '#FFF3D0' },
-  contact:              { ico: '📱', bg: '#E8F9EE' },
-  confirmation_requise: { ico: '✅', bg: '#E8F5EE' },
-  don_cloture:          { ico: '🎉', bg: '#E8F5EE' },
-  don_supprime:         { ico: '❌', bg: '#FDE8EB' },
-  enchere_offre:        { ico: '🔨', bg: '#FFF3D0' },
-  enchere_gagnant:      { ico: '🏆', bg: '#FFF3D0' },
-  enchere_termine:      { ico: '🔔', bg: '#F0F0F0' },
+  reservation:          { ico: 'cadeau', bg: '#FFF3D0' },
+  contact:              { ico: 'telephone', bg: '#E8F9EE' },
+  confirmation_requise: { ico: 'valide', bg: '#E8F5EE' },
+  don_cloture:          { ico: 'fete', bg: '#E8F5EE' },
+  don_supprime:         { ico: 'annule', bg: '#FDE8EB' },
+  enchere_offre:        { ico: 'vente', bg: '#FFF3D0' },
+  enchere_gagnant:      { ico: 'trophee', bg: '#FFF3D0' },
+  enchere_termine:      { ico: 'cloche', bg: '#F0F0F0' },
 };
 
 const formaterTemps = (date) => {
@@ -83,7 +84,7 @@ export default function NotificationsPage() {
   };
 
   const NotifCard = ({ notif, onClick }) => {
-    const type = TYPES_NOTIF[notif.type] || { ico: '🔔', bg: '#F0F0F0' };
+    const type = TYPES_NOTIF[notif.type] || { ico: 'cloche', bg: '#F0F0F0' };
     return (
       <button
         onClick={onClick}
@@ -94,7 +95,7 @@ export default function NotificationsPage() {
         }}
       >
         <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: type.bg }}>
-          <span className="text-lg">{type.ico}</span>
+          <Icone nom={type.ico} className="text-lg" />
         </div>
         <div className="flex-1">
           <p className="text-sm mb-0.5" style={{ fontWeight: notif.lu ? 600 : 700, color: 'var(--txt)' }}>{notif.titre}</p>
@@ -115,7 +116,7 @@ export default function NotificationsPage() {
 
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-2xl font-extrabold" style={{ color: 'var(--txt)' }}>🔔 Notifications</h1>
+            <h1 className="text-2xl font-extrabold" style={{ color: 'var(--txt)' }}>Notifications</h1>
             <p className="text-sm mt-1" style={{ color: 'var(--txt2)' }}>
               {nonLues.length > 0 ? `${nonLues.length} non lue${nonLues.length > 1 ? 's' : ''}` : 'Tout lu'}
             </p>
