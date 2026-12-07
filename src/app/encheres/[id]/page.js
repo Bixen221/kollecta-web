@@ -9,6 +9,7 @@ import { io } from 'socket.io-client';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import Icone from '@/components/Icone';
+import PaiementVente from '@/components/PaiementVente';
 
 const API_URL = 'https://kollecta-backend.onrender.com';
 
@@ -280,11 +281,15 @@ export default function DetailEncherePage() {
                 </p>
               )}
 
+              {estTerminee && nbOffres > 0 && user && (estVendeur || estGagnant) && (
+                <PaiementVente enchereId={id} role={estVendeur ? 'vendeur' : 'acheteur'} montant={prix} />
+              )}
+
               {!estVendeur && estTerminee && estGagnant && (
                 <button
                   onClick={handleContacter}
-                  className="mt-5 w-full py-3.5 rounded-xl font-bold flex items-center justify-center gap-2"
-                  style={{ backgroundColor: 'var(--gr)', color: '#FFFFFF' }}
+                  className="mt-3 w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2"
+                  style={{ backgroundColor: 'var(--card2)', color: 'var(--txt)' }}
                 >
                   <MessageCircle size={18} aria-hidden="true" /> Contacter le vendeur
                 </button>
