@@ -5,10 +5,10 @@ import { ShieldCheck, PackageCheck, AlertTriangle, CheckCircle2, Clock } from 'l
 import api from '@/services/api';
 
 const fcfa = (n) => Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
-const date = (d) => d ? new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
+const jour = (d) => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '';
 
 // Bloc de paiement d'une vente terminée : pour le gagnant (payer, confirmer, signaler) et pour le vendeur (suivi)
-export default function PaiementVente({ enchereId, role, montant }) {
+export default function PaiementVente({ enchereId, role, montant, gagnant }) {
   const [etat, setEtat] = useState(null);
   const [chargement, setChargement] = useState(true);
   const [action, setAction] = useState('');
@@ -36,7 +36,7 @@ export default function PaiementVente({ enchereId, role, montant }) {
     if (res.url_paiement) window.location.href = res.url_paiement;
   });
   const confirmer = () => {
-    if (!window.confirm('Confirmer que tu as bien reçu l’objet ? Le vendeur sera payé.')) return;
+    if (!window.confirm('Confirmer que tu as bien reçu l’objet et qu’il correspond à l’annonce ?')) return;
     lancer('confirmer', () => api.post(`/paiements/${etat.paiement.id}/confirmer`));
   };
   const signaler = (e) => {
@@ -44,7 +44,7 @@ export default function PaiementVente({ enchereId, role, montant }) {
     lancer('litige', async () => { await api.post(`/paiements/${etat.paiement.id}/litige`, { motif }); setLitigeOuvert(false); });
   };
 
-  if (chargement) return <div className="mt-5 h-20 rounded-xl animate-pulse" style={{ backgroundColor: 'var(--card2)' }} />;
+  if (chargement) return (role === 'vendeur' || gagnant) && <div className="mt-5 h-20 rounded-xl animate-pulse" style={{ backgroundColor: 'var(--card2)' }} />;
 
   const p = etat?.paiement;
   const statut = p?.statut;
@@ -65,20 +65,22 @@ export default function PaiementVente({ enchereId, role, montant }) {
 
   // ── VENDEUR ─────────────────────────────────────────────
   if (role === 'vendeur') {
+    const enVerification = statut === 'bloque' && p.versement_prevu_le && new Date(p.versement_prevu_le) <= new Date();
     let contenu;
-    if (!p || ['expire', 'echoue', 'annule'].includes(statut)) {
-      contenu = delaiDepasse
-        ? bloc('var(--card2)', 'var(--txt2)', Clock, 'Pas de paiement', 'L’acheteur n’a pas payé dans les délais.')
-        : bloc('var(--card2)', 'var(--txt2)', Clock, 'En attente du paiement', `L’acheteur a jusqu’au ${date(limite)} pour payer.`);
-    } else if (statut === 'en_attente') {
-      contenu = bloc('var(--card2)', 'var(--txt2)', Clock, 'Paiement en cours', 'L’acheteur est en train de payer.');
+    if (etat?.sans_acheteur) {
+      contenu = bloc('var(--card2)', 'var(--txt2)', Clock, 'Pas d’acheteur', 'Aucun offrant n’a payé. Tu peux remettre l’objet en vente.');
+    } else if (!p || ['expire', 'echoue', 'annule', 'en_attente'].includes(statut)) {
+      contenu = bloc('var(--card2)', 'var(--txt2)', Clock, 'En attente du paiement', 'L’acheteur doit payer avant que tu lui remettes l’objet.');
+    } else if (enVerification) {
+      contenu = bloc('var(--orl)', 'var(--or)', Clock, 'Versement en vérification',
+        `L’acheteur n’a pas confirmé la réception. L’équipe Dieulo vérifie avant de te verser ${fcfa(p.montant_vendeur)}.`);
     } else if (statut === 'bloque') {
       contenu = bloc('var(--grl)', 'var(--gr)', ShieldCheck, 'Paiement reçu, remets l’objet',
-        `${fcfa(p.montant)} sont bloqués par Dieulo. Tu recevras ${fcfa(p.montant_vendeur)} sur ${p.telephone_versement || 'ton numéro'} dès que l’acheteur confirme la réception (au plus tard le ${date(p.liberation_auto_le)}).`);
+        `${fcfa(p.montant)} sont bloqués par Dieulo. Tu recevras ${fcfa(p.montant_vendeur)} sur ${p.telephone_versement || 'ton numéro'} le ${jour(p.versement_prevu_le)}, une fois la réception confirmée.`);
     } else if (statut === 'confirme') {
-      contenu = bloc('var(--grl)', 'var(--gr)', CheckCircle2, 'Réception confirmée', `Le versement de ${fcfa(p.montant_vendeur)} est en cours.`);
+      contenu = bloc('var(--grl)', 'var(--gr)', CheckCircle2, 'Réception confirmée', `Tu recevras ${fcfa(p.montant_vendeur)} le ${jour(p.versement_prevu_le)}.`);
     } else if (statut === 'reverse') {
-      contenu = bloc('var(--grl)', 'var(--gr)', CheckCircle2, 'Argent versé', `${fcfa(p.montant_vendeur)} versés le ${date(p.reverse_le)} (commission Dieulo : ${fcfa(p.commission)}).`);
+      contenu = bloc('var(--grl)', 'var(--gr)', CheckCircle2, 'Argent versé', `${fcfa(p.montant_vendeur)} versés le ${jour(p.reverse_le)} (commission Dieulo : ${fcfa(p.commission)}).`);
     } else if (statut === 'litige') {
       contenu = bloc('var(--bordl)', 'var(--bord)', AlertTriangle, 'Problème signalé par l’acheteur', 'L’argent reste bloqué pendant que l’équipe Dieulo vérifie. Elle va te contacter.');
     } else if (statut === 'rembourse') {
@@ -87,10 +89,17 @@ export default function PaiementVente({ enchereId, role, montant }) {
     return <>{contenu}{msgErreur}</>;
   }
 
-  // ── ACHETEUR (gagnant) ──────────────────────────────────
+  // ── OFFRANT QUI N'EST PLUS GAGNANT ─────────────────────────
+  if (etat && etat.limite_paiement === undefined) {
+    return etat.defaillant
+      ? bloc('var(--card2)', 'var(--txt2)', Clock, 'Vente proposée à un autre acheteur', 'Tu n’as pas payé à temps.')
+      : null;
+  }
+
+  // ── GAGNANT ─────────────────────────────────────────────
   if (!p || ['expire', 'echoue', 'annule', 'en_attente'].includes(statut)) {
     if (delaiDepasse && statut !== 'en_attente') {
-      return bloc('var(--card2)', 'var(--txt2)', Clock, 'Délai de paiement dépassé', 'Le délai de 48 h pour payer cette vente est passé.');
+      return bloc('var(--card2)', 'var(--txt2)', Clock, 'Délai de paiement dépassé', 'La vente va être proposée à un autre acheteur.');
     }
     return (
       <div className="mt-5">
@@ -100,7 +109,7 @@ export default function PaiementVente({ enchereId, role, montant }) {
         </button>
         <p className="mt-2.5 flex gap-2 text-xs leading-relaxed" style={{ color: 'var(--txt2)' }}>
           <ShieldCheck size={16} className="shrink-0" style={{ color: 'var(--gr)' }} aria-hidden="true" />
-          <span>Wave, Orange Money, Free Money ou carte. Ton argent reste bloqué par Dieulo jusqu&apos;à ce que tu confirmes avoir reçu l&apos;objet. À payer avant le {date(limite)}.</span>
+          <span>Wave, Orange Money, Free Money ou carte. Ton argent reste bloqué par Dieulo jusqu&apos;à ce que tu confirmes avoir reçu l&apos;objet.</span>
         </p>
         {msgErreur}
       </div>
@@ -111,7 +120,7 @@ export default function PaiementVente({ enchereId, role, montant }) {
     return (
       <div>
         {bloc('var(--grl)', 'var(--gr)', ShieldCheck, 'Paiement bloqué en sécurité',
-          `Récupère l’objet auprès du vendeur, vérifie-le, puis confirme. Sans réponse de ta part, le vendeur sera payé le ${date(p.liberation_auto_le)}.`)}
+          'Récupère l’objet auprès du vendeur, vérifie-le, puis confirme. Le vendeur n’est payé qu’après ta confirmation.')}
         <button onClick={confirmer} disabled={!!action} className="mt-3 w-full py-3.5 rounded-xl font-bold text-white flex items-center justify-center gap-2 disabled:opacity-60" style={{ backgroundColor: 'var(--gr)' }}>
           <PackageCheck size={18} aria-hidden="true" /> {action === 'confirmer' ? 'Confirmation…' : 'J’ai reçu l’objet'}
         </button>

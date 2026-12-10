@@ -281,8 +281,8 @@ export default function DetailEncherePage() {
                 </p>
               )}
 
-              {estTerminee && nbOffres > 0 && user && (estVendeur || estGagnant) && (
-                <PaiementVente enchereId={id} role={estVendeur ? 'vendeur' : 'acheteur'} montant={prix} />
+              {estTerminee && nbOffres > 0 && user && (
+                <PaiementVente enchereId={id} role={estVendeur ? 'vendeur' : 'acheteur'} montant={prix} gagnant={estGagnant} />
               )}
 
               {!estVendeur && estTerminee && estGagnant && (

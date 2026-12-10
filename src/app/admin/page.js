@@ -6,6 +6,7 @@ import { LogOut, TrendingUp, Users, Gift, Hammer, Star, ShieldAlert, ImageOff, T
 import { exporterCsv } from '@/utils/exportCsv';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import AdminPaiements from '@/components/AdminPaiements';
 
 export default function AdminPage() {
   const { user, loading: authLoading, deconnexion } = useAuth();
@@ -298,6 +299,8 @@ export default function AdminPage() {
                 sous="À compléter ou supprimer"
               />
             </div>
+
+            <AdminPaiements />
 
             {/* LISTE UTILISATEURS NON VERIFIES */}
             {usersNonVerifies.length > 0 && (
