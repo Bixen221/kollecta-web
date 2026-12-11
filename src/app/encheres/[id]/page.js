@@ -275,7 +275,7 @@ export default function DetailEncherePage() {
                 </div>
               )}
 
-              {estVendeur && (
+              {estVendeur && !estTerminee && (
                 <p className="mt-5 px-4 py-3 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt2)' }}>
                   C&apos;est ta vente : tu verras les offres arriver ici.
                 </p>
