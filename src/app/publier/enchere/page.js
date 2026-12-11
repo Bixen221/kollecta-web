@@ -28,7 +28,7 @@ export default function PublierEncherePage() {
 
   const [form, setForm] = useState({
     titre: '', description: '', categorie: '', quartier: '', ville: 'Dakar',
-    prix_depart: '', duree: 24,
+    prix_depart: '', prix_immediat: '', duree: 24,
   });
   const [photos,  setPhotos]  = useState([]);
   const [loading, setLoading] = useState(false);
@@ -56,6 +56,9 @@ export default function PublierEncherePage() {
     if (!form.prix_depart)        return setErreur('Le prix de départ est obligatoire.');
     if (!form.quartier.trim())    return setErreur('Le quartier est obligatoire.');
     if (parseInt(form.prix_depart) <= 0) return setErreur('Le prix doit être supérieur à 0.');
+    if (form.prix_immediat && parseInt(form.prix_immediat) <= parseInt(form.prix_depart)) {
+      return setErreur('Le prix d\u2019achat immédiat doit être plus élevé que le prix de départ.');
+    }
 
     setErreur('');
     setLoading(true);
@@ -71,6 +74,7 @@ export default function PublierEncherePage() {
         quartier: form.quartier.trim(),
         ville: form.ville.trim(),
         prix_depart: parseInt(form.prix_depart),
+        prix_immediat: form.prix_immediat ? parseInt(form.prix_immediat) : null,
         debut_le: debut.toISOString(),
         fin_le: fin.toISOString(),
       });
@@ -214,6 +218,19 @@ export default function PublierEncherePage() {
               <span className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>FCFA</span>
             </div>
             <p className="text-xs mt-2" style={{ color: 'var(--txt3)' }}>Les acheteurs devront proposer un montant supérieur</p>
+
+            <label htmlFor="prix-immediat" className="block text-xs font-bold uppercase tracking-wide mt-6 mb-3" style={{ color: 'var(--txt2)' }}>Prix d&apos;achat immédiat (facultatif)</label>
+            <div className="flex items-center gap-2 border rounded-lg px-4" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--bd)' }}>
+              <input
+                id="prix-immediat" type="number" min="1"
+                value={form.prix_immediat} onChange={(e) => update('prix_immediat', e.target.value)}
+                placeholder="Ex. 50000"
+                className="w-full py-3 outline-none bg-transparent font-extrabold text-xl"
+                style={{ color: 'var(--txt)' }}
+              />
+              <span className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>FCFA</span>
+            </div>
+            <p className="text-xs mt-2" style={{ color: 'var(--txt3)' }}>Le prix minimum que tu souhaites. Un acheteur peut acheter tout de suite à ce prix, ou te faire une offre plus basse que tu acceptes ou non.</p>
           </div>
 
           {/* DUREE */}

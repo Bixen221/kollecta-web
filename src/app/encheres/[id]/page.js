@@ -11,6 +11,7 @@ import { useAuth } from '@/context/AuthContext';
 import Icone from '@/components/Icone';
 import PaiementVente from '@/components/PaiementVente';
 import OffreVente from '@/components/OffreVente';
+import OffreDirecte, { OffresRecues } from '@/components/OffreDirecte';
 
 const API_URL = 'https://kollecta-backend.onrender.com';
 
@@ -72,6 +73,7 @@ export default function DetailEncherePage() {
         setEnchere(prev => ({ ...prev, offre_actuelle: data.montant, meilleur_offrant_id: data.offreur.id, nb_offres: (prev.nb_offres || 0) + 1 }));
         setOffres(prev => [{ ...data, nom: data.offreur.nom, prenom: data.offreur.prenom }, ...prev]);
       });
+      socket.on('vente_terminee', () => { charger(); });
       socket.on('erreur_offre', (data) => { setErreur(data.message); setPlacing(false); });
       socketRef.current = socket;
     } catch (err) { console.error('Socket error:', err); }
@@ -230,20 +232,30 @@ export default function DetailEncherePage() {
                 </div>
               </div>
               {estEnCours && <p className="mt-2 text-xs" style={{ color: 'var(--txt3)' }}>Fin le {dateFin}</p>}
+              {estEnCours && enchere.prix_immediat && prix < enchere.prix_immediat && (
+                <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--txt)' }}>Achat immédiat : {fcfa(enchere.prix_immediat)}</p>
+              )}
 
               {erreur && !(estEnCours && !estVendeur) && (
                 <p className="mt-4 px-4 py-3 rounded-lg text-sm font-medium" role="alert" style={{ backgroundColor: 'var(--bordl)', color: 'var(--bord)' }}>{erreur}</p>
               )}
 
               {!estVendeur && estEnCours && (
-                <OffreVente prix={prix} connecte={!!user} enTete={estGagnant && nbOffres > 0}
-                  envoi={placing} erreurServeur={erreur} onOffrir={handlePlacerOffre} />
+                <>
+                  <OffreVente prix={prix} connecte={!!user} enTete={estGagnant && nbOffres > 0}
+                    envoi={placing} erreurServeur={erreur} onOffrir={handlePlacerOffre} />
+                  <OffreDirecte enchereId={id} prixImmediat={enchere.prix_immediat} offreActuelle={prix}
+                    connecte={!!user} onAchat={charger} onConnexion={() => router.push('/connexion')} />
+                </>
               )}
 
               {estVendeur && !estTerminee && (
                 <p className="mt-5 px-4 py-3 rounded-xl text-sm font-semibold text-center" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt2)' }}>
                   C&apos;est ta vente : tu verras les offres arriver ici.
                 </p>
+              )}
+              {estVendeur && estEnCours && enchere.prix_immediat && (
+                <OffresRecues enchereId={id} prixImmediat={enchere.prix_immediat} onVendu={charger} />
               )}
 
               {estTerminee && nbOffres > 0 && user && (
