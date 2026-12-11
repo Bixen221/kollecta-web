@@ -23,7 +23,10 @@ export default function DonsPage() {
   const { localite, setLocalite, utiliserPosition, pret } = useLocalite();
   const [zone, setZone] = useState(null);
   const [changerLieu, setChangerLieu] = useState(false);
-  const zoneActive = zone ?? (localite?.quartier ? 'quartier' : localite?.ville ? 'ville' : 'partout');
+  // Un quartier qui porte le nom de la ville n'est pas proposé deux fois
+  const quartierDistinct = localite?.quartier && localite.quartier.trim().toLowerCase() !== (localite.ville || '').trim().toLowerCase()
+    ? localite.quartier : null;
+  const zoneActive = zone ?? (quartierDistinct ? 'quartier' : localite?.ville ? 'ville' : 'partout');
 
   const filtres = ['Tout', 'Nourriture', 'Matériels', 'Urgent', 'Réservés'];
 
@@ -36,7 +39,7 @@ export default function DonsPage() {
         if (filtre === 'Matériels')  params.type = 'materiel';
         if (filtre === 'Urgent')     params.urgent = true;
         if (zoneActive !== 'partout' && localite?.ville) params.ville = localite.ville;
-        if (zoneActive === 'quartier' && localite?.quartier) params.quartier = localite.quartier;
+        if (zoneActive === 'quartier' && quartierDistinct) params.quartier = quartierDistinct;
         const res = await api.get('/dons', { params });
         setDons(res.dons || []);
       } catch (err) {
@@ -83,8 +86,8 @@ export default function DonsPage() {
         <BarreRecherche
           recherche={recherche} onRecherche={(v) => { setRecherche(v); setPage(1); }} placeholder="Rechercher un don"
           zones={[
-            ...(localite?.quartier ? [['quartier', localite.quartier]] : []),
-            ...(localite?.ville ? [['ville', localite.ville]] : []),
+            ...(quartierDistinct ? [['quartier', quartierDistinct]] : []),
+            ...(localite?.ville ? [['ville', quartierDistinct ? `Tout ${localite.ville}` : localite.ville]] : []),
             ['partout', 'Tout le Sénégal'],
           ]}
           zoneActive={zoneActive} onZone={(cle) => { setZone(cle); setPage(1); }}
