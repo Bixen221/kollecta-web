@@ -10,6 +10,7 @@ import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import Icone from '@/components/Icone';
 import PaiementVente from '@/components/PaiementVente';
+import OffreVente from '@/components/OffreVente';
 
 const API_URL = 'https://kollecta-backend.onrender.com';
 
@@ -31,7 +32,6 @@ export default function DetailEncherePage() {
   const [enchere,  setEnchere]  = useState(null);
   const [offres,   setOffres]   = useState([]);
   const [loading,  setLoading]  = useState(true);
-  const [montant,  setMontant]  = useState('');
   const [placing,  setPlacing]  = useState(false);
   const [temps,    setTemps]    = useState(null);
   const [erreur,   setErreur]   = useState('');
@@ -56,7 +56,6 @@ export default function DetailEncherePage() {
       setEnchere(res.enchere);
       setOffres(res.offres || []);
       setTemps(getTempsRestant(res.enchere.fin_le));
-      setMontant(String(res.enchere.offre_actuelle + 1000));
     } catch (err) {
       console.error(err);
     } finally {
@@ -72,19 +71,14 @@ export default function DetailEncherePage() {
       socket.on('nouvelle_offre', (data) => {
         setEnchere(prev => ({ ...prev, offre_actuelle: data.montant, meilleur_offrant_id: data.offreur.id, nb_offres: (prev.nb_offres || 0) + 1 }));
         setOffres(prev => [{ ...data, nom: data.offreur.nom, prenom: data.offreur.prenom }, ...prev]);
-        setMontant(String(data.montant + 1000));
       });
       socket.on('erreur_offre', (data) => { setErreur(data.message); setPlacing(false); });
       socketRef.current = socket;
     } catch (err) { console.error('Socket error:', err); }
   };
 
-  const handlePlacerOffre = async () => {
-    if (!user) return router.push('/connexion');
-    const montantNum = parseInt(montant);
-    if (!montantNum || montantNum <= enchere.offre_actuelle) {
-      return setErreur(`L'offre doit être supérieure à ${enchere.offre_actuelle?.toLocaleString()} FCFA`);
-    }
+  const handlePlacerOffre = async (montantNum) => {
+    if (!user || !montantNum) return router.push('/connexion');
     setErreur('');
     setPlacing(true);
     try {
@@ -136,12 +130,11 @@ export default function DetailEncherePage() {
   const nbOffres = Number(enchere.nb_offres || 0);
   const prix = Number(enchere.offre_actuelle || enchere.prix_depart || 0);
   const fcfa = (n) => Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
-  const ajouter = (pas) => setMontant(String(Math.max(Number(montant) || 0, prix) + pas));
   const dateFin = new Date(enchere.fin_le).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
   return (
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div className={`max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 ${!estVendeur && estEnCours ? 'pb-28 md:pb-8' : ''}`}>
         <div className="flex items-center justify-between mb-5">
           <Link href="/encheres" className="inline-flex items-center gap-2 text-sm font-semibold hover:opacity-70" style={{ color: 'var(--txt2)' }}>
             <ArrowLeft size={16} /> Retour aux ventes
@@ -161,13 +154,6 @@ export default function DetailEncherePage() {
               </p>
             </div>
 
-            {/* DESCRIPTION */}
-            {enchere.description && (
-              <section>
-                <h2 className="font-extrabold mb-1.5" style={{ color: 'var(--txt)' }}>Description</h2>
-                <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--txt2)' }}>{enchere.description}</p>
-              </section>
-            )}
 
           </div>
 
@@ -205,6 +191,14 @@ export default function DetailEncherePage() {
             )}
           </div>
 
+          {/* DESCRIPTION (sous les photos) */}
+          {enchere.description && (
+            <section className="md:col-start-1">
+              <h2 className="font-extrabold mb-1.5" style={{ color: 'var(--txt)' }}>Description</h2>
+              <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--txt2)' }}>{enchere.description}</p>
+            </section>
+          )}
+
           {/* 3. CARTE PRIX : a droite sur ordinateur, apres les photos sur mobile */}
           <div className="md:col-start-2 md:row-start-1 md:row-span-4 md:sticky md:top-24">
             {/* CARTE D'ACTION : prix, chrono, offres, formulaire */}
@@ -237,42 +231,13 @@ export default function DetailEncherePage() {
               </div>
               {estEnCours && <p className="mt-2 text-xs" style={{ color: 'var(--txt3)' }}>Fin le {dateFin}</p>}
 
-              {erreur && (
+              {erreur && !(estEnCours && !estVendeur) && (
                 <p className="mt-4 px-4 py-3 rounded-lg text-sm font-medium" role="alert" style={{ backgroundColor: 'var(--bordl)', color: 'var(--bord)' }}>{erreur}</p>
               )}
 
               {!estVendeur && estEnCours && (
-                <div className="mt-5">
-                  <label htmlFor="montant" className="block text-sm font-semibold mb-1.5" style={{ color: 'var(--txt)' }}>Ton offre</label>
-                  <div className="flex items-center rounded-xl px-4" style={{ backgroundColor: 'var(--bg)', border: '1px solid var(--bd)' }}>
-                    <input
-                      id="montant"
-                      type="number"
-                      inputMode="numeric"
-                      value={montant}
-                      onChange={(e) => setMontant(e.target.value)}
-                      className="w-full py-3 outline-none bg-transparent font-bold text-lg"
-                      style={{ color: 'var(--txt)' }}
-                    />
-                    <span className="text-sm font-semibold" style={{ color: 'var(--txt2)' }}>FCFA</span>
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {[1000, 5000, 10000].map((pas) => (
-                      <button key={pas} type="button" onClick={() => ajouter(pas)} className="px-3 py-1.5 rounded-full text-sm font-semibold" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt)' }}>
-                        + {pas.toLocaleString('fr-FR')}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-xs" style={{ color: 'var(--txt3)' }}>Minimum : {fcfa(prix + 1)}</p>
-                  <button
-                    onClick={handlePlacerOffre}
-                    disabled={placing}
-                    className="mt-4 w-full h-13 py-3.5 rounded-xl font-bold text-white transition disabled:opacity-60"
-                    style={{ backgroundColor: 'var(--bord)' }}
-                  >
-                    {placing ? 'Envoi…' : user ? 'Faire une offre' : 'Se connecter pour faire une offre'}
-                  </button>
-                </div>
+                <OffreVente prix={prix} connecte={!!user} enTete={estGagnant && nbOffres > 0}
+                  envoi={placing} erreurServeur={erreur} onOffrir={handlePlacerOffre} />
               )}
 
               {estVendeur && !estTerminee && (
@@ -349,6 +314,23 @@ export default function DetailEncherePage() {
           </div>
         </div>
       </div>
+      {/* Barre fixe sur mobile : prix, temps restant et accès direct au formulaire d'offre */}
+      {!estVendeur && estEnCours && (
+        <div className="md:hidden fixed bottom-0 inset-x-0 z-30 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center gap-3"
+          style={{ backgroundColor: 'var(--card)', borderTop: '1px solid var(--bd)' }}>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold" style={{ color: 'var(--txt2)' }}>
+              {nbOffres ? 'Offre actuelle' : 'Prix de départ'} · {temps?.texte}
+            </p>
+            <p className="text-lg font-extrabold tabular-nums truncate" style={{ color: 'var(--bord)' }}>{fcfa(prix)}</p>
+          </div>
+          <button type="button"
+            onClick={() => { const f = document.getElementById('faire-offre'); f?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('montant')?.focus({ preventScroll: true }), 400); }}
+            className="px-5 py-3 rounded-xl font-bold text-white shrink-0" style={{ backgroundColor: 'var(--bord)' }}>
+            {estGagnant && nbOffres > 0 ? 'Surenchérir' : 'Faire une offre'}
+          </button>
+        </div>
+      )}
     </main>
   );
 }
