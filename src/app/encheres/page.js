@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
+import BarreRecherche from '@/components/BarreRecherche';
 
 const getTempsRestant = (fin_le) => {
   const diff = new Date(fin_le) - new Date();
@@ -95,43 +96,14 @@ export default function EncheresPage() {
         <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Vider</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Achetez au meilleur prix</p>
 
-        <div className="flex items-center gap-2 mb-4 flex-wrap w-full sm:max-w-2xl sm:flex-nowrap">
-          <div
-            className="flex-1 min-w-[140px] flex items-center gap-2 px-4 py-3 rounded-xl border"
-            style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
-          >
-            <Search size={16} style={{ color: 'var(--txt3)' }} />
-            <input
-              type="text"
-              placeholder="Rechercher une vente..."
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-              className="flex-1 min-w-0 outline-none bg-transparent text-sm"
-              style={{ color: 'var(--txt)' }}
-            />
-          </div>
-          <button
-            type="button"
-            className="btn-action shrink-0 px-3 sm:px-5 py-3 rounded-xl font-bold text-white text-sm transition flex items-center gap-2"
-          >
-            <Search size={16} className="sm:hidden" />
-            <span className="hidden sm:inline">Rechercher</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setFiltresOuverts(!filtresOuverts)}
-            className="hover-surface shrink-0 flex items-center gap-2 px-3 sm:px-4 py-3 rounded-xl border text-sm font-bold transition relative"
-            style={{ borderColor: filtresActifs ? 'var(--or)' : 'var(--bd)', color: filtresActifs ? 'var(--or)' : 'var(--txt2)' }}
-          >
-            <SlidersHorizontal size={16} /> <span className="hidden sm:inline">Filtres</span>
-            {filtresActifs && (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'var(--bord)' }} />
-            )}
-          </button>
-        </div>
+        <BarreRecherche
+          recherche={recherche} onRecherche={setRecherche} placeholder="Rechercher une vente"
+          onFiltres={() => setFiltresOuverts(!filtresOuverts)} filtresActifs={!!filtresActifs}
+          onglets={filtres} ongletActif={filtre} onOnglet={setFiltre}
+        />
 
         {filtresOuverts && (
-          <div className="rounded-2xl border p-5 mb-6 max-w-2xl" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}>
+          <div className="rounded-2xl border p-5 -mt-4 mb-8 max-w-2xl" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="text-xs font-bold uppercase tracking-wide mb-1.5 block" style={{ color: 'var(--txt2)' }}>Prix minimum (FCFA)</label>
@@ -189,23 +161,6 @@ export default function EncheresPage() {
             )}
           </div>
         )}
-
-        <div className="flex gap-2 mb-8 flex-wrap">
-          {filtres.map((f) => (
-            <button
-              key={f}
-              onClick={() => setFiltre(f)}
-              className="btn-hover-fade px-4 py-2 rounded-full text-sm font-semibold border transition"
-              style={{
-                backgroundColor: filtre === f ? 'var(--bord)' : 'var(--card)',
-                borderColor: filtre === f ? 'var(--bord)' : 'var(--bd)',
-                color: filtre === f ? 'white' : 'var(--txt2)',
-              }}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
 
         {loading ? (
           <p style={{ color: 'var(--txt2)' }}>Chargement...</p>

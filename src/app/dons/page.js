@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import api from '@/services/api';
 import { useReservations } from '@/context/ReservationsContext';
 import { useAuth } from '@/context/AuthContext';
 import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
+import BarreRecherche from '@/components/BarreRecherche';
 import Icone from '@/components/Icone';
 
 export default function DonsPage() {
@@ -79,81 +80,27 @@ export default function DonsPage() {
         <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Dons</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Trouvez un don près de chez vous</p>
 
-        <div className="flex items-center gap-2 mb-4 w-full sm:max-w-md">
-          <div
-            className="flex-1 min-w-0 flex items-center gap-2 px-4 py-3 rounded-xl border"
-            style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
-          >
-            <Search size={16} style={{ color: 'var(--txt3)' }} />
-            <input
-              type="text"
-              placeholder="Rechercher un don..."
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-              className="flex-1 min-w-0 outline-none bg-transparent text-sm"
-              style={{ color: 'var(--txt)' }}
-            />
-          </div>
-          <button
-            type="button"
-            className="btn-action shrink-0 px-3 sm:px-5 py-3 rounded-xl font-bold text-white text-sm transition flex items-center gap-2"
-          >
-            <Search size={16} className="sm:hidden" />
-            <span className="hidden sm:inline">Rechercher</span>
-          </button>
-        </div>
-
-        <div className="flex gap-2 mb-3 flex-wrap items-center" role="group" aria-label="Zone">
-          <MapPin size={16} aria-hidden="true" style={{ color: 'var(--txt2)' }} />
-          {[
+        <BarreRecherche
+          recherche={recherche} onRecherche={(v) => { setRecherche(v); setPage(1); }} placeholder="Rechercher un don"
+          zones={[
             ...(localite?.quartier ? [['quartier', localite.quartier]] : []),
             ...(localite?.ville ? [['ville', localite.ville]] : []),
             ['partout', 'Tout le Sénégal'],
-          ].map(([cle, label]) => (
-            <button
-              key={cle}
-              type="button"
-              onClick={() => { setZone(cle); setPage(1); }}
-              aria-pressed={zoneActive === cle}
-              className="px-4 py-2 rounded-full text-sm font-semibold border transition"
-              style={{
-                backgroundColor: zoneActive === cle ? 'var(--gr)' : 'var(--card)',
-                borderColor: zoneActive === cle ? 'var(--gr)' : 'var(--bd)',
-                color: zoneActive === cle ? 'white' : 'var(--txt2)',
-              }}
-            >
-              {label}
-            </button>
-          ))}
-          <button type="button" onClick={() => setChangerLieu((v) => !v)} className="text-sm font-semibold underline underline-offset-4 ml-1" style={{ color: 'var(--bord)' }}>
-            {localite ? 'Changer de lieu' : 'Choisir mon quartier'}
-          </button>
-        </div>
+          ]}
+          zoneActive={zoneActive} onZone={(cle) => { setZone(cle); setPage(1); }}
+          onChangerLieu={() => setChangerLieu(true)} libelleChanger={localite ? 'Changer de lieu' : 'Choisir mon quartier'}
+          onglets={filtres} ongletActif={filtre} onOnglet={(f) => { setFiltre(f); setPage(1); }}
+        />
         {changerLieu && (
-          <ChoixLocalite
-            localite={localite}
-            onChoisir={(l) => { setLocalite(l); setZone(null); setChangerLieu(false); }}
-            onPosition={async () => { await utiliserPosition(); setZone(null); setChangerLieu(false); }}
-            onFermer={() => setChangerLieu(false)}
-          />
+          <div className="-mt-4 mb-8">
+            <ChoixLocalite
+              localite={localite}
+              onChoisir={(l) => { setLocalite(l); setZone(null); setChangerLieu(false); }}
+              onPosition={async () => { await utiliserPosition(); setZone(null); setChangerLieu(false); }}
+              onFermer={() => setChangerLieu(false)}
+            />
+          </div>
         )}
-
-        <div className="flex gap-2 mb-8 flex-wrap">
-          {filtres.map((f) => (
-            <button
-              key={f}
-              onClick={() => setFiltre(f)}
-              className="btn-hover-fade px-4 py-2 rounded-full text-sm font-semibold border transition"
-              style={{
-                backgroundColor: filtre === f ? 'var(--bord)' : 'var(--card)',
-                borderColor: filtre === f ? 'var(--bord)' : 'var(--bd)',
-                color: filtre === f ? 'white' : 'var(--txt2)',
-              }}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
 
         {loading ? (
           <p style={{ color: 'var(--txt2)' }}>Chargement...</p>
