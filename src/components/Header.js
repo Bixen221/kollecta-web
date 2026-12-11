@@ -158,8 +158,8 @@ export default function Header() {
               </Link>
               <Link
                 href="/inscription"
-                className="btn-hover-fade text-sm font-bold px-4 py-2 rounded-lg text-white transition"
-                style={{ backgroundColor: 'var(--bord)' }}
+                className="btn-action btn-hover-fade text-sm font-bold px-4 py-2 rounded-lg text-white transition"
+                
               >
                 S'inscrire
               </Link>
@@ -252,8 +252,8 @@ export default function Header() {
               <Link
                 href="/inscription"
                 onClick={() => setMenuOuvert(false)}
-                className="btn-hover-fade text-sm font-bold py-3 rounded-lg text-white text-center"
-                style={{ backgroundColor: 'var(--bord)' }}
+                className="btn-action btn-hover-fade text-sm font-bold py-3 rounded-lg text-white text-center"
+                
               >
                 S'inscrire
               </Link>

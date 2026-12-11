@@ -76,7 +76,7 @@ export default function PaiementSimulation() {
                     </div>
                   </fieldset>
 
-                  <button onClick={() => simuler('succes')} disabled={!!envoi} className="mt-6 w-full py-3.5 rounded-xl font-bold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--gr)' }}>
+                  <button onClick={() => simuler('succes')} disabled={!!envoi} className="btn-action mt-6 w-full py-3.5 rounded-xl font-bold text-white disabled:opacity-60" >
                     {envoi === 'succes' ? 'Paiement…' : 'Simuler un paiement réussi'}
                   </button>
                   <button onClick={() => simuler('echec')} disabled={!!envoi} className="mt-2 w-full py-3 rounded-xl text-sm font-semibold disabled:opacity-60" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt)' }}>

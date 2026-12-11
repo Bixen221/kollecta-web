@@ -95,8 +95,8 @@ export default function ConnexionPage() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 py-3.5 rounded-lg font-bold text-white hover:opacity-90 transition disabled:opacity-60"
-            style={{ backgroundColor: 'var(--bord)' }}
+            className="btn-action mt-2 py-3.5 rounded-lg font-bold text-white hover:opacity-90 transition disabled:opacity-60"
+            
           >
             {loading ? 'Connexion...' : 'Se connecter'}
           </button>

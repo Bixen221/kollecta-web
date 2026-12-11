@@ -129,8 +129,8 @@ export default function MesReservationsPage() {
                         <p className="text-xs font-semibold mb-2" style={{ color: 'var(--gr)' }}>Avez-vous reçu ce don ?</p>
                         <button
                           onClick={() => handleConfirmer(resa)}
-                          className="w-full py-2 rounded-lg text-xs font-bold text-white"
-                          style={{ backgroundColor: 'var(--gr)' }}
+                          className="btn-action w-full py-2 rounded-lg text-xs font-bold text-white"
+                          
                         >
                           ✓ Oui, reçu
                         </button>

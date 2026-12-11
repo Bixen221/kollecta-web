@@ -207,8 +207,8 @@ export default function ModifierProfilPage() {
 
           <button
             type="submit" disabled={loading}
-            className="py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition disabled:opacity-60"
-            style={{ backgroundColor: 'var(--or)', color: '#0E0A08' }}
+            className="btn-action py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition disabled:opacity-60"
+            style={{ color: '#FFFFFF' }}
           >
             {loading ? 'Sauvegarde...' : 'Sauvegarder ✓'}
           </button>

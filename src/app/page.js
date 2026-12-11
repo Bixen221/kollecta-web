@@ -96,7 +96,7 @@ export default function Accueil() {
             Nourriture, vêtements, objets de la maison : à Dakar et partout au Sénégal, des voisins les donnent gratuitement ou les vendent.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
-            <Link href="/dons" className="dl-btn" style={{ backgroundColor: 'var(--bord)', color: '#FFFFFF' }}>
+            <Link href="/dons" className="btn-action dl-btn" style={{ color: '#FFFFFF' }}>
               <Gift size={20} aria-hidden="true" /> Voir les dons
             </Link>
             <Link href="/publier" className="dl-btn dl-btn-ligne" style={{ borderColor: 'var(--txt)', color: 'var(--txt)' }}>
@@ -220,7 +220,7 @@ export default function Accueil() {
               <p className="text-xl font-bold" style={{ color: 'var(--txt)' }}>Aucune vente en cours pour l&apos;instant.</p>
               <p className="mt-1" style={{ color: 'var(--txt2)' }}>Mets en vente un objet que tu n&apos;utilises plus : les mises arrivent pendant la durée que tu choisis.</p>
             </div>
-            <Link href="/publier/enchere" className="dl-btn shrink-0" style={{ backgroundColor: 'var(--bord)', color: '#FFFFFF' }}>
+            <Link href="/publier/enchere" className="btn-action dl-btn shrink-0" style={{ color: '#FFFFFF' }}>
               <Tag size={20} aria-hidden="true" /> Vider un objet
             </Link>
           </div>

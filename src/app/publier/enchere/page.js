@@ -267,8 +267,8 @@ export default function PublierEncherePage() {
 
           <button
             type="submit" disabled={loading}
-            className="py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition disabled:opacity-60"
-            style={{ backgroundColor: 'var(--bord)' }}
+            className="btn-action py-3.5 rounded-xl font-bold text-white hover:opacity-90 transition disabled:opacity-60"
+            
           >
             {loading ? 'Publication...' : "Mettre en vente"}
           </button>

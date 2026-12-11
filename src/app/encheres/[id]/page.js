@@ -326,7 +326,7 @@ export default function DetailEncherePage() {
           </div>
           <button type="button"
             onClick={() => { const f = document.getElementById('faire-offre'); f?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('montant')?.focus({ preventScroll: true }), 400); }}
-            className="px-5 py-3 rounded-xl font-bold text-white shrink-0" style={{ backgroundColor: 'var(--bord)' }}>
+            className="btn-action px-5 py-3 rounded-xl font-bold text-white shrink-0" >
             {estGagnant && nbOffres > 0 ? 'Surenchérir' : 'Faire une offre'}
           </button>
         </div>

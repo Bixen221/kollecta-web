@@ -14,8 +14,8 @@
   --bordl:   #FDE8EB;
   --gr:      #2D7A4F;
   --grl:     #E8F5EE;
-  --bleu:    #2563EB;
-  --bleuh:   #2663EB;
+  --bleu:    #0C68F6;
+  --bleuh:   #3629E6;
 }
 
 .dark {
@@ -32,8 +32,8 @@
   --bordl:   rgba(224,90,106,0.2);
   --gr:      #2D7A4F;
   --grl:     rgba(45,122,79,0.2);
-  --bleu:    #3B82F6;
-  --bleuh:   #2663EB;
+  --bleu:    #0C68F6;
+  --bleuh:   #3629E6;
 }
 
 body {
@@ -44,12 +44,13 @@ body {
 
 .btn-action {
   background-color: var(--bleu);
+  color: #FFFFFF;
   transition: all 0.15s;
 }
 .btn-action:hover {
   background-color: var(--bleuh);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 12px rgba(54, 41, 230, 0.3);
 }
 
 .btn-hover-fade {
@@ -112,17 +113,13 @@ body {
   color: #FFFFFF !important;
 }
 
-.dark .btn-action:hover {
-  filter: brightness(1.15);
-}
-
 .dark .btn-hover-fade.btn-blanc-hover:hover {
   color: #FFFFFF !important;
 }
 
 .dark .btn-action:hover {
-  background-color: #FFFFFF !important;
-  color: #0E0A08 !important;
+  background-color: var(--bleuh) !important;
+  color: #FFFFFF !important;
   filter: none;
 }
 
@@ -170,3 +167,7 @@ body {
 .dl-carte img { transition: transform .3s; }
 .dl-carte:hover img { transform: scale(1.03); }
 .dl-num { flex: none; width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+/* Bouton désactivé : pas d'effet de survol */
+.btn-action:disabled,
+.dark .btn-action:disabled { transform: none; box-shadow: none; background-color: var(--bleu) !important; }

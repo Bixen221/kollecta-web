@@ -99,8 +99,8 @@ export default function OffreVente({ prix, connecte, enTete, envoi, erreurServeu
       )}
 
       <button onClick={envoyer} disabled={envoi}
-        className="mt-4 w-full py-3.5 rounded-xl font-bold text-white transition disabled:opacity-60"
-        style={{ backgroundColor: 'var(--bord)' }}>
+        className="btn-action mt-4 w-full py-3.5 rounded-xl font-bold text-white transition disabled:opacity-60"
+        >
         {envoi ? 'Envoi…' : !connecte ? 'Se connecter pour faire une offre' : aConfirmer ? `Oui, offrir ${fcfa(montant)}` : `Offrir ${fcfa(montant)}`}
       </button>
       <p id="aide-offre" className="mt-2.5 flex gap-1.5 text-xs leading-relaxed" style={{ color: 'var(--txt2)' }}>

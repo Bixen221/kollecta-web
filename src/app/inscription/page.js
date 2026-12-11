@@ -169,8 +169,8 @@ export default function InscriptionPage() {
               <button
                 type="button"
                 onClick={passerEtape2}
-                className="mt-2 py-3.5 rounded-lg font-bold text-white hover:opacity-90 transition"
-                style={{ backgroundColor: 'var(--bord)' }}
+                className="btn-action mt-2 py-3.5 rounded-lg font-bold text-white hover:opacity-90 transition"
+                
               >
                 Continuer →
               </button>
@@ -258,8 +258,8 @@ export default function InscriptionPage() {
                 </button>
                 <button
                   type="submit" disabled={loading}
-                  className="flex-[2] py-3.5 rounded-lg font-bold text-white hover:opacity-90 transition disabled:opacity-60"
-                  style={{ backgroundColor: 'var(--bord)' }}
+                  className="btn-action flex-[2] py-3.5 rounded-lg font-bold text-white hover:opacity-90 transition disabled:opacity-60"
+                  
                 >
                   {loading ? 'Création...' : 'Créer mon compte'}
                 </button>

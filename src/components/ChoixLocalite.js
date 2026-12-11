@@ -32,7 +32,7 @@ export default function ChoixLocalite({ localite, onChoisir, onPosition, onPlusT
       <h3 className="text-xl font-extrabold" style={{ color: 'var(--txt)' }}>Où es-tu ?</h3>
       <p className="mt-1" style={{ color: 'var(--txt2)' }}>Pour te montrer d&apos;abord les dons et les ventes de ton quartier.</p>
 
-      <button type="button" onClick={parPosition} disabled={recherche} className="dl-btn mt-5 w-full sm:w-auto" style={{ backgroundColor: 'var(--gr)', color: '#FFFFFF' }}>
+      <button type="button" onClick={parPosition} disabled={recherche} className="btn-action dl-btn mt-5 w-full sm:w-auto" style={{ color: '#FFFFFF' }}>
         {recherche ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <LocateFixed size={20} aria-hidden="true" />}
         Utiliser ma position
       </button>
@@ -53,7 +53,7 @@ export default function ChoixLocalite({ localite, onChoisir, onPosition, onPlusT
           <input list="dl-quartiers" value={quartier} onChange={(e) => setQuartier(e.target.value)} placeholder="Ex. Mermoz" className="w-full h-12 rounded-xl px-3" style={{ backgroundColor: 'var(--inp, var(--card2))', color: 'var(--txt)', border: '1px solid var(--bd)' }} />
           <datalist id="dl-quartiers">{quartiers.map((q) => <option key={q} value={q} />)}</datalist>
         </label>
-        <button type="submit" className="dl-btn" style={{ backgroundColor: 'var(--txt)', color: 'var(--bg)' }}>Valider</button>
+        <button type="submit" className="btn-action dl-btn" style={{ color: '#FFFFFF' }}>Valider</button>
       </form>
 
       <div className="mt-4">

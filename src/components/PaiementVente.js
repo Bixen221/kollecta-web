@@ -75,7 +75,7 @@ export default function PaiementVente({ enchereId, role, montant, gagnant }) {
         placeholder="Objet non remis, différent de l'annonce, abîmé…"
         className="w-full rounded-xl px-3 py-2.5 text-sm outline-none" style={{ backgroundColor: 'var(--bg)', border: '1px solid var(--bd)', color: 'var(--txt)' }} />
       <div className="mt-2 flex gap-2">
-        <button type="submit" disabled={!!action} className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--bord)' }}>
+        <button type="submit" disabled={!!action} className="btn-action flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60" >
           {action === 'litige' ? 'Envoi…' : 'Envoyer à Dieulo'}
         </button>
         <button type="button" onClick={() => setLitigeOuvert(false)} className="px-4 py-2.5 rounded-xl text-sm font-semibold" style={{ backgroundColor: 'var(--card2)', color: 'var(--txt)' }}>Annuler</button>
@@ -110,7 +110,7 @@ export default function PaiementVente({ enchereId, role, montant, gagnant }) {
                   inputMode="numeric" autoComplete="one-time-code" placeholder="6 chiffres" required minLength={6} maxLength={6}
                   className="flex-1 min-w-0 rounded-xl px-3 py-3 text-lg font-bold tracking-[0.3em] outline-none tabular-nums"
                   style={{ backgroundColor: 'var(--bg)', border: '1px solid var(--bd)', color: 'var(--txt)' }} />
-                <button type="submit" disabled={!!action || code.length !== 6} className="px-4 rounded-xl text-sm font-bold text-white disabled:opacity-50" style={{ backgroundColor: 'var(--gr)' }}>
+                <button type="submit" disabled={!!action || code.length !== 6} className="btn-action px-4 rounded-xl text-sm font-bold text-white disabled:opacity-50" >
                   {action === 'code' ? 'Vérification…' : 'Valider'}
                 </button>
               </div>
@@ -147,7 +147,7 @@ export default function PaiementVente({ enchereId, role, montant, gagnant }) {
     return (
       <div className="mt-5">
         {statut === 'echoue' && bloc('var(--bordl)', 'var(--bord)', AlertTriangle, 'Le paiement n’a pas abouti', 'Tu peux réessayer.')}
-        <button onClick={payer} disabled={!!action} className="mt-3 w-full py-3.5 rounded-xl font-bold text-white disabled:opacity-60" style={{ backgroundColor: 'var(--bord)' }}>
+        <button onClick={payer} disabled={!!action} className="btn-action mt-3 w-full py-3.5 rounded-xl font-bold text-white disabled:opacity-60" >
           {action === 'payer' ? 'Ouverture du paiement…' : statut === 'en_attente' ? 'Reprendre le paiement' : `Payer ${fcfa(p?.montant || montant)}`}
         </button>
         <p className="mt-2.5 flex gap-2 text-xs leading-relaxed" style={{ color: 'var(--txt2)' }}>
