@@ -7,6 +7,7 @@ import { ArrowLeft, Bell } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import Icone from '@/components/Icone';
+import { VENTES_ACTIVES } from '@/lib/config';
 
 const TYPES_NOTIF = {
   reservation:          { ico: 'cadeau', bg: '#FFF3D0' },
@@ -80,7 +81,7 @@ export default function NotificationsPage() {
   const naviguerVersEntite = (notif) => {
     if (!notif.entite_type || !notif.entite_id) return;
     if (notif.entite_type === 'don') router.push(`/dons/${notif.entite_id}`);
-    if (notif.entite_type === 'enchere') router.push(`/encheres/${notif.entite_id}`);
+    if (notif.entite_type === 'enchere' && VENTES_ACTIVES) router.push(`/encheres/${notif.entite_id}`);
   };
 
   const NotifCard = ({ notif, onClick }) => {

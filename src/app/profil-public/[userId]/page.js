@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Star } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
+import { VENTES_ACTIVES } from '@/lib/config';
 
 export default function ProfilPublicPage() {
   const { userId } = useParams();
@@ -35,7 +36,7 @@ export default function ProfilPublicPage() {
       try {
         const [resDons, resEncheres] = await Promise.all([
           api.get('/dons', { params: { proprietaire_id: userId } }),
-          api.get('/encheres', { params: { vendeur_id: userId } }),
+          VENTES_ACTIVES ? api.get('/encheres', { params: { vendeur_id: userId } }) : { encheres: [] },
         ]);
         setDons(resDons.dons || []);
         setEncheres(resEncheres.encheres || []);

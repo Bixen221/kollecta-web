@@ -8,6 +8,7 @@ import { getBadgeMembre } from '@/utils/badges';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import Icone from '@/components/Icone';
+import { VENTES_ACTIVES } from '@/lib/config';
 
 export default function ProfilPage() {
   const { user, loading, deconnexion } = useAuth();
@@ -140,6 +141,7 @@ export default function ProfilPage() {
             </div>
           </Link>
 
+          {VENTES_ACTIVES && (
           <Link
             href="/profil/mes-encheres"
             className="hover-surface w-full flex items-center gap-3 p-4 border-b transition"
@@ -153,6 +155,7 @@ export default function ProfilPage() {
               <p className="text-xs" style={{ color: 'var(--txt2)' }}>Historique de mes ventes</p>
             </div>
           </Link>
+          )}
 
           <Link
             href="/profil/mes-reservations"

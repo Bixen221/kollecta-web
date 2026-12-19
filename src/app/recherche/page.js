@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Search } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
+import { VENTES_ACTIVES } from '@/lib/config';
 
 function RecherchePageContent() {
   const searchParams = useSearchParams();
@@ -24,7 +25,7 @@ function RecherchePageContent() {
       try {
         const [resDons, resEncheres] = await Promise.all([
           api.get('/dons'),
-          api.get('/encheres'),
+          VENTES_ACTIVES ? api.get('/encheres') : { encheres: [] },
         ]);
         setDons(resDons.dons || []);
         setEncheres(resEncheres.encheres || []);
@@ -78,7 +79,7 @@ function RecherchePageContent() {
     <main style={{ backgroundColor: 'var(--bg)', minHeight: 'calc(100vh - 73px)' }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Recherche</h1>
-        <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Cherchez parmi les dons et les ventes</p>
+        <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>{VENTES_ACTIVES ? 'Cherchez parmi les dons et les ventes' : 'Cherchez parmi les dons'}</p>
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2 mb-6 max-w-xl">
           <div
@@ -88,7 +89,7 @@ function RecherchePageContent() {
             <Search size={16} style={{ color: 'var(--txt3)' }} />
             <input
               type="text"
-              placeholder="Rechercher un don ou une vente..."
+              placeholder={VENTES_ACTIVES ? 'Rechercher un don ou une vente...' : 'Rechercher un don...'}
               value={requete}
               onChange={(e) => handleChange(e.target.value)}
               className="flex-1 outline-none bg-transparent text-sm"
@@ -106,7 +107,7 @@ function RecherchePageContent() {
 
         {q && totalResultats > 0 && (
           <div className="flex gap-2 mb-8 flex-wrap">
-            {['Tout', 'Dons', 'Vider'].map((f) => (
+            {(VENTES_ACTIVES ? ['Tout', 'Dons', 'Vider'] : []).map((f) => (
               <button
                 key={f}
                 onClick={() => setFiltre(f)}

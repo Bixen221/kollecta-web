@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useState as useStateReact, useEffect } from 'react';
 import api from '@/services/api';
 import Logo from '@/components/Logo';
+import { VENTES_ACTIVES } from '@/lib/config';
 
 export default function Header() {
   const [menuOuvert, setMenuOuvert] = useState(false);
@@ -56,7 +57,7 @@ export default function Header() {
 
   const liens = [
     { href: '/dons', label: 'Dons' },
-    { href: '/encheres', label: 'Vider' },
+    ...(VENTES_ACTIVES ? [{ href: '/encheres', label: 'Vider' }] : []),
   ];
 
   return (
@@ -192,7 +193,7 @@ export default function Header() {
           <Search size={16} style={{ color: 'var(--txt3)' }} />
           <input
             type="text"
-            placeholder="Rechercher un don ou une vente..."
+            placeholder={VENTES_ACTIVES ? 'Rechercher un don ou une vente...' : 'Rechercher un don...'}
             value={requete}
             onChange={(e) => handleChangeRequete(e.target.value)}
             className="flex-1 outline-none bg-transparent text-sm"

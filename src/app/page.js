@@ -7,6 +7,7 @@ import api from '@/services/api';
 import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
 import Icone from '@/components/Icone';
+import { VENTES_ACTIVES } from '@/lib/config';
 
 function tempsRestant(fin) {
   const ms = new Date(fin) - new Date();
@@ -66,7 +67,7 @@ export default function Accueil() {
       try {
         const [d, e] = await Promise.all([
           chargerPresDeChezToi('/dons', 'dons', { limite: 8 }, localite, 4),
-          chargerPresDeChezToi('/encheres', 'encheres', { statut: 'en_cours', limite: 8 }, localite, 4),
+          VENTES_ACTIVES ? chargerPresDeChezToi('/encheres', 'encheres', { statut: 'en_cours', limite: 8 }, localite, 4) : { liste: [] },
         ]);
         if (!actif) return;
         setDons(d.liste); setNbLocal(d.local); setEncheres(e.liste);
@@ -93,7 +94,7 @@ export default function Accueil() {
             Donne ce qui dort chez toi. Prends ce dont tu as besoin.
           </h1>
           <p className="mt-6 text-lg leading-relaxed max-w-[34rem]" style={{ color: 'var(--txt2)' }}>
-            Nourriture, vêtements, objets de la maison : à Dakar et partout au Sénégal, des voisins les donnent gratuitement ou les vendent.
+            Nourriture, vêtements, objets de la maison : à Dakar et partout au Sénégal, des voisins les donnent gratuitement{VENTES_ACTIVES ? ' ou les vendent' : ''}.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <Link href="/dons" className="btn-action dl-btn" style={{ color: '#FFFFFF' }}>
@@ -123,6 +124,7 @@ export default function Accueil() {
       </section>
 
       {/* DEUX PORTES : don gratuit ou vente */}
+      {VENTES_ACTIVES && (
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 grid gap-4 md:grid-cols-2">
         <Link href="/dons" className="dl-porte" style={{ backgroundColor: 'var(--grl)', color: 'var(--txt)' }}>
           <span className="dl-porte-icone" style={{ backgroundColor: 'var(--gr)' }}><Gift size={30} color="#FFFFFF" aria-hidden="true" /></span>
@@ -139,6 +141,7 @@ export default function Accueil() {
           </span>
         </Link>
       </section>
+      )}
 
       {/* DONS DU MOMENT */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
@@ -204,6 +207,7 @@ export default function Accueil() {
       </section>
 
       {/* ENCHERES EN COURS */}
+      {VENTES_ACTIVES && (
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
         <div className="flex items-end justify-between gap-4 mb-6">
           <h2 className="dl-h2" style={{ color: 'var(--txt)' }}>Ventes en cours</h2>
@@ -245,6 +249,7 @@ export default function Accueil() {
           </div>
         )}
       </section>
+      )}
 
       {/* COMMENT CA MARCHE : vraie sequence, donc numerotee */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
