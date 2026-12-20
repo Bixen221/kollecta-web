@@ -1,6 +1,13 @@
-import { VENTES_ACTIVES } from '@/lib/config';
+// Les ventes n'apparaissent dans le plan du site que si un admin les a affichées
+const ventesActives = async () => {
+  try {
+    const r = await fetch('https://kollecta-backend.onrender.com/api/parametres', { next: { revalidate: 3600 } });
+    return (await r.json()).parametres?.ventes_actives === true;
+  } catch { return false; }
+};
 
-export default function sitemap() {
+export default async function sitemap() {
+  const VENTES_ACTIVES = await ventesActives();
   const baseUrl = 'https://kollecta-web-teal.vercel.app';
 
   return [

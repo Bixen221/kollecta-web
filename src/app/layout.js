@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ReservationsProvider } from "@/context/ReservationsContext";
+import { ParametresProvider } from "@/context/ParametresContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 export const metadata = {
@@ -44,10 +45,12 @@ export default function RootLayout({ children }) {
         <GoogleOAuthProvider clientId="683213095101-nml5nlgedrhufdh7hqeiasepl0o01qdp.apps.googleusercontent.com">
           <ThemeProvider>
             <AuthProvider>
+              <ParametresProvider>
               <ReservationsProvider>
                 <Header />
                 {children}
               </ReservationsProvider>
+              </ParametresProvider>
             </AuthProvider>
           </ThemeProvider>
         </GoogleOAuthProvider>

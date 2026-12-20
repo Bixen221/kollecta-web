@@ -7,6 +7,7 @@ import { exporterCsv } from '@/utils/exportCsv';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import AdminPaiements from '@/components/AdminPaiements';
+import ReglageVentes from '@/components/ReglageVentes';
 
 export default function AdminPage() {
   const { user, loading: authLoading, deconnexion } = useAuth();
@@ -300,6 +301,7 @@ export default function AdminPage() {
               />
             </div>
 
+            <ReglageVentes />
             <AdminPaiements />
 
             {/* LISTE UTILISATEURS NON VERIFIES */}

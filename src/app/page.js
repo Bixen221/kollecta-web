@@ -7,7 +7,7 @@ import api from '@/services/api';
 import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
 import Icone from '@/components/Icone';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 function tempsRestant(fin) {
   const ms = new Date(fin) - new Date();
@@ -52,6 +52,7 @@ async function chargerPresDeChezToi(chemin, cle, base, localite, minimum) {
 }
 
 export default function Accueil() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const { localite, setLocalite, utiliserPosition, plusTard, pret, aDemander } = useLocalite();
   const [dons, setDons] = useState([]);
   const [encheres, setEncheres] = useState([]);
@@ -79,7 +80,7 @@ export default function Accueil() {
     };
     charger();
     return () => { actif = false; };
-  }, [pret, localite]);
+  }, [pret, localite, VENTES_ACTIVES]);
 
   const lieu = localite ? (localite.quartier ? `${localite.quartier}, ${localite.ville}` : localite.ville) : null;
 

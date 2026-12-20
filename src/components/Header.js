@@ -8,9 +8,10 @@ import { useAuth } from '@/context/AuthContext';
 import { useState as useStateReact, useEffect } from 'react';
 import api from '@/services/api';
 import Logo from '@/components/Logo';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 export default function Header() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [rechercheOuverte, setRechercheOuverte] = useState(false);
   const [requete, setRequete] = useState('');

@@ -8,9 +8,10 @@ import { getBadgeMembre } from '@/utils/badges';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import Icone from '@/components/Icone';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 export default function ProfilPage() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const { user, loading, deconnexion } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const router = useRouter();

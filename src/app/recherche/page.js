@@ -6,9 +6,10 @@ import Link from 'next/link';
 import { Search } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 function RecherchePageContent() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const searchParams = useSearchParams();
   const router = useRouter();
   const requeteInitiale = searchParams.get('q') || '';
@@ -36,7 +37,7 @@ function RecherchePageContent() {
       }
     };
     charger();
-  }, []);
+  }, [VENTES_ACTIVES]);
 
   useEffect(() => {
     setRequete(requeteInitiale);

@@ -5,9 +5,10 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Gift, Hammer } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 export default function PublierPage() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const { user, loading } = useAuth();
   const router = useRouter();
 

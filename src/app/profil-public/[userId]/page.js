@@ -6,9 +6,10 @@ import Link from 'next/link';
 import { ArrowLeft, Star } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 export default function ProfilPublicPage() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const { userId } = useParams();
   const searchParams = useSearchParams();
   const nom    = searchParams.get('nom')    || '';
@@ -45,7 +46,7 @@ export default function ProfilPublicPage() {
       }
     };
     chargerAnnonces();
-  }, [userId]);
+  }, [userId, VENTES_ACTIVES]);
 
   const noteMoyenne = evaluations.length > 0
     ? (evaluations.reduce((sum, e) => sum + e.note, 0) / evaluations.length).toFixed(1)

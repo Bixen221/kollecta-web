@@ -7,7 +7,7 @@ import { ArrowLeft, Bell } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import Icone from '@/components/Icone';
-import { VENTES_ACTIVES } from '@/lib/config';
+import { useParametres } from '@/context/ParametresContext';
 
 const TYPES_NOTIF = {
   reservation:          { ico: 'cadeau', bg: '#FFF3D0' },
@@ -33,6 +33,7 @@ const formaterTemps = (date) => {
 };
 
 export default function NotificationsPage() {
+  const { ventesActives: VENTES_ACTIVES } = useParametres();
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [notifs,  setNotifs]  = useState([]);

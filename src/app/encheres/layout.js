@@ -1,3 +1,5 @@
+import GardeVentes from '@/components/GardeVentes';
+
 export const metadata = {
   title: "Vider — Dieulo | Achetez au meilleur prix au Sénégal",
   description: "Achetez et videz vos affaires en temps réel sur Dieulo. Vendez ou achetez au meilleur prix dans la communauté sénégalaise.",
@@ -9,5 +11,5 @@ export const metadata = {
 };
 
 export default function EncheresLayout({ children }) {
-  return children;
+  return <GardeVentes>{children}</GardeVentes>;
 }
