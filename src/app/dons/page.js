@@ -10,6 +10,7 @@ import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
 import BarreRecherche from '@/components/BarreRecherche';
 import Icone from '@/components/Icone';
+import { imageParDefaut } from '@/lib/illustrations';
 
 export default function DonsPage() {
   const [dons,       setDons]       = useState([]);
@@ -135,7 +136,7 @@ export default function DonsPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                     ) : (
-                      <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-5xl" />
+                      <img src={imageParDefaut(don.type)} alt="" className="w-full h-full object-cover" />
                     )}
                     {reserve && (
                       <span className="absolute top-3 right-3 text-white text-xs font-bold px-2.5 py-1 rounded-full" style={{ backgroundColor: 'var(--gr)' }}>

@@ -7,6 +7,7 @@ import { ArrowLeft, Trash2 } from 'lucide-react';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import Icone from '@/components/Icone';
+import { imageParDefaut } from '@/lib/illustrations';
 
 export default function MesDonsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -94,7 +95,7 @@ export default function MesDonsPage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                       ) : (
-                        <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-4xl" />
+                        <img src={imageParDefaut(don.type)} alt="" className="w-full h-full object-cover" />
                       )}
                     </div>
                   </Link>

@@ -10,6 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useReservations } from '@/context/ReservationsContext';
 import { Send } from 'lucide-react';
 import Icone from '@/components/Icone';
+import { imageParDefaut } from '@/lib/illustrations';
 
 export default function DetailDonPage() {
   const { id } = useParams();
@@ -156,7 +157,7 @@ export default function DetailDonPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photos[photoActive]} alt={don.titre} className="w-full h-full object-cover" />
               ) : (
-                <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-7xl" />
+                <img src={imageParDefaut(don.type)} alt="" className="w-full h-full object-cover" />
               )}
             </div>
 

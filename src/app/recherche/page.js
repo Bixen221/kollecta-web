@@ -7,6 +7,7 @@ import { Search } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
 import { useParametres } from '@/context/ParametresContext';
+import { imageParDefaut } from '@/lib/illustrations';
 
 function RecherchePageContent() {
   const { ventesActives: VENTES_ACTIVES } = useParametres();
@@ -154,7 +155,7 @@ function RecherchePageContent() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                         ) : (
-                          <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-4xl" />
+                          <img src={imageParDefaut(don.type)} alt="" className="w-full h-full object-cover" />
                         )}
                       </div>
                       <div className="p-4">

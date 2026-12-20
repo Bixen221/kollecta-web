@@ -7,6 +7,7 @@ import { ArrowLeft, Star } from 'lucide-react';
 import api from '@/services/api';
 import Icone from '@/components/Icone';
 import { useParametres } from '@/context/ParametresContext';
+import { imageParDefaut } from '@/lib/illustrations';
 
 export default function ProfilPublicPage() {
   const { ventesActives: VENTES_ACTIVES } = useParametres();
@@ -166,7 +167,7 @@ export default function ProfilPublicPage() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={don.photos[0]} alt={don.titre} className="w-full h-full object-cover" />
                     ) : (
-                      <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} className="text-3xl" />
+                      <img src={imageParDefaut(don.type)} alt="" className="w-full h-full object-cover" />
                     )}
                     <span
                       className="absolute top-1.5 left-1.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full"

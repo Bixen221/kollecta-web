@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Gift, Tag, MapPin, Clock, Package, Utensils, Plus, AlertCircle, Pencil } from 'lucide-react';
+import { Gift, Tag, MapPin, Clock, Plus, AlertCircle, Pencil } from 'lucide-react';
 import api from '@/services/api';
 import useLocalite from '@/hooks/useLocalite';
 import ChoixLocalite from '@/components/ChoixLocalite';
 import Icone from '@/components/Icone';
 import { useParametres } from '@/context/ParametresContext';
+import { ILLUSTRATIONS_ACCUEIL, imageParDefaut } from '@/lib/illustrations';
 
 function tempsRestant(fin) {
   const ms = new Date(fin) - new Date();
@@ -23,12 +24,8 @@ function Vignette({ src, alt, type }) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt={alt} className="w-full h-full object-cover" />;
   }
-  const Icone = type === 'nourriture' ? Utensils : Package;
-  return (
-    <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: 'var(--card2)' }}>
-      <Icone size={36} strokeWidth={1.5} style={{ color: 'var(--txt3)' }} aria-hidden="true" />
-    </div>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={imageParDefaut(type)} alt="" className="w-full h-full object-cover" />;
 }
 
 // Cherche d'abord dans le quartier, puis la ville, puis tout le Sénégal, jusqu'à avoir assez d'annonces.
@@ -84,7 +81,6 @@ export default function Accueil() {
 
   const lieu = localite ? (localite.quartier ? `${localite.quartier}, ${localite.ville}` : localite.ville) : null;
 
-  const vitrine = dons.filter((d) => d.photos?.[0]).slice(0, 3);
 
   return (
     <main className="dl-accueil" style={{ backgroundColor: 'var(--bg)', minHeight: '100vh' }}>
@@ -107,16 +103,12 @@ export default function Accueil() {
           </div>
         </div>
 
-        <div className="dl-calebasse" aria-label="Quelques dons disponibles en ce moment">
+        <div className="dl-calebasse" aria-label="Exemples de dons : repas, habits de bébé, denrées">
           <div className="dl-photos">
-            {(vitrine.length ? vitrine : [null, null, null]).map((d, i) => (
-              <Link
-                key={d?.id || i}
-                href={d ? `/dons/${d.id}` : '/dons'}
-                className={`dl-rond dl-rond-${i}`}
-                aria-label={d ? d.titre : 'Voir les dons'}
-              >
-                {d ? <Vignette src={d.photos[0]} alt={d.titre} type={d.type} /> : <span className="w-full h-full block" style={{ backgroundColor: 'var(--card2)' }} />}
+            {ILLUSTRATIONS_ACCUEIL.map((img, i) => (
+              <Link key={img.src} href="/dons" className={`dl-rond dl-rond-${i}`} aria-label="Voir les dons">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
               </Link>
             ))}
           </div>
