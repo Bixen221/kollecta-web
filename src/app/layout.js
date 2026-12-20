@@ -4,6 +4,7 @@ import "@fontsource/sora/600.css";
 import "@fontsource/sora/700.css";
 import "@fontsource/sora/800.css";
 import Header from "@/components/Header";
+import PiedDePage from "@/components/PiedDePage";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ReservationsProvider } from "@/context/ReservationsContext";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
               <ReservationsProvider>
                 <Header />
                 {children}
+                <PiedDePage />
               </ReservationsProvider>
               </ParametresProvider>
             </AuthProvider>
