@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import SelecteurPays from '@/components/SelecteurPays';
 import { paysParDefaut } from '@/data/pays';
+import { pageApresConnexion } from '@/lib/suite';
 
 export default function ConnexionPage() {
   const { connexion } = useAuth();
@@ -28,7 +29,7 @@ export default function ConnexionPage() {
     try {
       const whatsapp = pays.indicatif + numeroLocal;
       await connexion(whatsapp, password);
-      router.push('/');
+      router.push(pageApresConnexion());
     } catch (err) {
       setErreur(err.message);
     } finally {

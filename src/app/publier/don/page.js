@@ -16,6 +16,7 @@ const CATEGORIES = {
   materiel:   ['Vêtements', 'Scolaire', 'Électronique', 'Mobilier', 'Jouets', 'Bébé', 'Autre'],
 };
 
+import { retenirSuite } from '@/lib/suite';
 export default function PublierDonPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -29,7 +30,7 @@ export default function PublierDonPage() {
   const [erreur,  setErreur]  = useState('');
 
   useEffect(() => {
-    if (!authLoading && !user) router.push('/connexion');
+    if (!authLoading && !user) { retenirSuite('/publier/don'); router.push('/connexion'); }
   }, [authLoading, user]);
 
   const update = (key, val) => setForm(f => ({ ...f, [key]: val }));

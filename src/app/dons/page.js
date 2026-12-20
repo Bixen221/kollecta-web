@@ -17,7 +17,7 @@ export default function DonsPage() {
   const [filtre,     setFiltre]     = useState('Tout');
   const [recherche,  setRecherche]  = useState('');
   const [page,       setPage]       = useState(1);
-  const parPage = 12;
+  const parPage = 50;
   const { estReserve, getReservation, charger: rechargerResas } = useReservations();
   const { user } = useAuth();
   const { localite, setLocalite, utiliserPosition, pret } = useLocalite();
@@ -74,6 +74,8 @@ export default function DonsPage() {
       d.categorie?.toLowerCase().includes(recherche.toLowerCase())
     );
 
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, [page]);
+
   const totalPages = Math.max(1, Math.ceil(donsFiltres.length / parPage));
   const donsPage = donsFiltres.slice((page - 1) * parPage, page * parPage);
 
@@ -83,7 +85,9 @@ export default function DonsPage() {
         <h1 className="text-3xl font-extrabold mb-2" style={{ color: 'var(--txt)' }}>Dons</h1>
         <p className="text-sm mb-6" style={{ color: 'var(--txt2)' }}>Trouvez un don près de chez vous</p>
 
+        <div className="sticky z-40 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-3 mb-6" style={{ top: 'var(--hauteur-entete, 67px)', backgroundColor: 'var(--bg)' }}>
         <BarreRecherche
+          marge="mb-0"
           recherche={recherche} onRecherche={(v) => { setRecherche(v); setPage(1); }} placeholder="Rechercher un don"
           zones={[
             ...(quartierDistinct ? [['quartier', quartierDistinct]] : []),
@@ -94,6 +98,7 @@ export default function DonsPage() {
           onChangerLieu={() => setChangerLieu(true)} libelleChanger={localite ? 'Changer de lieu' : 'Choisir mon quartier'}
           onglets={filtres} ongletActif={filtre} onOnglet={(f) => { setFiltre(f); setPage(1); }}
         />
+        </div>
         {changerLieu && (
           <div className="-mt-4 mb-8">
             <ChoixLocalite

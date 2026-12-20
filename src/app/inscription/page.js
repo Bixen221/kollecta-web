@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Check, X, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import SelecteurPays from '@/components/SelecteurPays';
-import { PAYS, paysParDefaut } from '@/data/pays';
+import { paysParDefaut } from '@/data/pays';
+import { pageApresConnexion } from '@/lib/suite';
 
 export default function InscriptionPage() {
   const { inscription } = useAuth();
@@ -20,18 +21,6 @@ export default function InscriptionPage() {
   const [loading, setLoading] = useState(false);
   const [voirPassword,        setVoirPassword]        = useState(false);
   const [voirConfirmPassword, setVoirConfirmPassword] = useState(false);
-
-  useEffect(() => {
-    try {
-      const locale = navigator.language || 'fr-SN';
-      const codePays = locale.split('-')[1]?.toUpperCase();
-      const trouve = PAYS.find(p => p.code === codePays);
-      if (trouve) {
-        setPays(trouve);
-        setForm(f => ({ ...f, ville: trouve.capitale }));
-      }
-    } catch (e) {}
-  }, []);
 
   const handleChangerPays = (nouveauPays) => {
     setPays(nouveauPays);
@@ -82,7 +71,7 @@ export default function InscriptionPage() {
         quartier: form.quartier,
         ville:    form.ville,
       });
-      router.push('/');
+      router.push(pageApresConnexion());
     } catch (err) {
       setErreur(err.message);
     } finally {

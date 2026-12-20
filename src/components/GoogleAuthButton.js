@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/services/api';
 
+import { pageApresConnexion } from '@/lib/suite';
+
 export default function GoogleAuthButton() {
   const router = useRouter();
   const { setUser } = useAuth();
@@ -24,7 +26,7 @@ export default function GoogleAuthButton() {
 
       localStorage.setItem('kollecta_token', res.token);
       setUser(res.user);
-      router.push('/');
+      router.push(pageApresConnexion());
     } catch (err) {
       alert('Connexion Google échouée. Réessayez.');
     }

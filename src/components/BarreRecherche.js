@@ -9,6 +9,7 @@ export default function BarreRecherche({
   zones, zoneActive, onZone, onChangerLieu, libelleChanger,
   onFiltres, filtresActifs,
   onglets, ongletActif, onOnglet,
+  marge = 'mb-8',
 }) {
   const [menu, setMenu] = useState(false);
   const boite = useRef(null);
@@ -24,7 +25,7 @@ export default function BarreRecherche({
   }, [menu]);
 
   return (
-    <div className="mb-8">
+    <div className={marge}>
       <div className="flex items-center h-14 w-full sm:max-w-2xl rounded-full border pl-5 pr-2 gap-2"
         style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
         <Search size={18} className="shrink-0" style={{ color: 'var(--txt3)' }} aria-hidden="true" />

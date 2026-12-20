@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { Menu, X, User, Plus, Search, Bell, MessageCircle } from 'lucide-react';
+import { useState, useRef, useLayoutEffect } from 'react';
+import { Menu, X, User, Plus, Search, Bell, MessageCircle, Gift } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useState as useStateReact, useEffect } from 'react';
@@ -61,8 +61,21 @@ export default function Header() {
     ...(VENTES_ACTIVES ? [{ href: '/encheres', label: 'Vider' }] : []),
   ];
 
+  // Hauteur de l'en-tête, pour coller la barre de recherche juste en dessous
+  const entete = useRef(null);
+  useLayoutEffect(() => {
+    const el = entete.current;
+    if (!el) return;
+    const maj = () => document.documentElement.style.setProperty('--hauteur-entete', `${el.offsetHeight}px`);
+    maj();
+    const obs = new ResizeObserver(maj);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <header
+      ref={entete}
       className="sticky top-0 z-50 border-b"
       style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
     >
@@ -85,7 +98,7 @@ export default function Header() {
               </Link>
             );
           })}
-          {!loading && user && (
+          {!loading && user && VENTES_ACTIVES && (
             <Link
               href="/publier"
               className="hover-bleu flex items-center gap-1.5 text-sm font-semibold transition px-3 py-1.5 rounded-lg"
@@ -106,6 +119,10 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
+          <Link href="/publier/don" className="btn-action btn-hover-fade flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-lg text-white transition">
+            <Gift size={16} />
+            Faire un don
+          </Link>
           {!loading && user && (
             <Link
               href="/messages"
@@ -170,6 +187,10 @@ export default function Header() {
         </div>
 
         <div className="md:hidden flex items-center gap-1">
+          <Link href="/publier/don" className="btn-action btn-hover-fade flex items-center gap-1 text-xs font-bold px-3 py-2 mr-1 rounded-lg text-white transition">
+            <Gift size={15} />
+            Faire un don
+          </Link>
           {!surPageRecherche && (
             <button
               onClick={() => setRechercheOuverte(!rechercheOuverte)}
@@ -220,7 +241,7 @@ export default function Header() {
               </Link>
             );
           })}
-          {!loading && user && (
+          {!loading && user && VENTES_ACTIVES && (
             <Link
               href="/publier"
               onClick={() => setMenuOuvert(false)}
