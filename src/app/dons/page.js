@@ -35,7 +35,7 @@ export default function DonsPage() {
     const charger = async () => {
       setLoading(true);
       try {
-        const params = {};
+        const params = { limite: 500 };
         if (filtre === 'Nourriture') params.type = 'nourriture';
         if (filtre === 'Matériels')  params.type = 'materiel';
         if (filtre === 'Urgent')     params.urgent = true;
