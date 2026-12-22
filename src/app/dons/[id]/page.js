@@ -148,7 +148,7 @@ export default function DetailDonPage() {
               onClick={() => photos.length > 0 && setZoomOuvert(true)}
               className="h-80 rounded-2xl overflow-hidden flex items-center justify-center border"
               style={{
-                backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE',
+                backgroundColor: 'var(--card2)',
                 borderColor: 'var(--bd)',
                 cursor: photos.length > 0 ? 'zoom-in' : 'default',
               }}

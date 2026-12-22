@@ -149,7 +149,7 @@ function RecherchePageContent() {
                     >
                       <div
                         className="h-36 flex items-center justify-center"
-                        style={{ backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}
+                        style={{ backgroundColor: 'var(--card2)' }}
                       >
                         {don.photos?.[0] ? (
                           // eslint-disable-next-line @next/next/no-img-element

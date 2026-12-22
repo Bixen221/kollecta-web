@@ -36,8 +36,8 @@ export default function PublierPage() {
             className="rounded-2xl border p-8 hover:shadow-lg transition flex flex-col items-center"
             style={{ backgroundColor: 'var(--card)', borderColor: 'var(--bd)' }}
           >
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ backgroundColor: '#FFF8E8' }}>
-              <Gift size={28} style={{ color: '#A67C2A' }} />
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--orl)' }}>
+              <Gift size={28} style={{ color: 'var(--or)' }} />
             </div>
             <h2 className="text-lg font-bold mb-1" style={{ color: 'var(--txt)' }}>Don</h2>
             <p className="text-sm text-center" style={{ color: 'var(--txt2)' }}>Offrez gratuitement nourriture ou matériel</p>

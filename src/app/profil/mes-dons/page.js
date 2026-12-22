@@ -89,7 +89,7 @@ export default function MesDonsPage() {
                   <Link href={`/dons/${don.id}`} className="block">
                     <div
                       className="h-32 flex items-center justify-center"
-                      style={{ backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}
+                      style={{ backgroundColor: 'var(--card2)' }}
                     >
                       {don.photos?.[0] ? (
                         // eslint-disable-next-line @next/next/no-img-element

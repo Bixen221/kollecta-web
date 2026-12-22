@@ -3,37 +3,39 @@
 :root {
   --bg:      #FFFFFF;
   --card:    #FFFFFF;
-  --card2:   #FAF6EF;
-  --txt:     #1A1410;
-  --txt2:    #6A5A48;
-  --txt3:    #9A8A78;
-  --bd:      #E0D4C0;
-  --or:      #A67C2A;
-  --orl:     #FFF3D0;
+  --card2:   #F4F6F9;
+  --txt:     #111827;
+  --txt2:    #4B5563;
+  --txt3:    #6B7280;
+  --bd:      #E5E7EB;
+  --or:      #14539A;
+  --orl:     #E8F0FA;
   --bord:    #8B1A2A;
   --bordl:   #FDE8EB;
   --gr:      #2D7A4F;
   --grl:     #E8F5EE;
-  --bleu:    #0C68F6;
-  --bleuh:   #3629E6;
+  --bleu:    #14539A;
+  --bleuh:   #0E3D73;
+  --logo:    #A67C2A;
 }
 
 .dark {
-  --bg:      #0E0A08;
-  --card:    #1E1612;
-  --card2:   #2A1E18;
-  --txt:     #F0E8D8;
-  --txt2:    #B0A090;
-  --txt3:    #7A6A5A;
-  --bd:      rgba(201,168,76,0.2);
-  --or:      #C9A84C;
-  --orl:     rgba(201,168,76,0.14);
+  --bg:      #0B0F14;
+  --card:    #151B23;
+  --card2:   #1C2430;
+  --txt:     #E8EDF3;
+  --txt2:    #A3AEBB;
+  --txt3:    #7A8696;
+  --bd:      rgba(255,255,255,0.12);
+  --or:      #5B9BE0;
+  --orl:     rgba(91,155,224,0.16);
   --bord:    #E05A6A;
   --bordl:   rgba(224,90,106,0.2);
   --gr:      #2D7A4F;
   --grl:     rgba(45,122,79,0.2);
-  --bleu:    #0C68F6;
-  --bleuh:   #3629E6;
+  --bleu:    #14539A;
+  --bleuh:   #1D6BC2;
+  --logo:    #C9A84C;
 }
 
 body {
@@ -50,7 +52,7 @@ body {
 .btn-action:hover {
   background-color: var(--bleuh);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(54, 41, 230, 0.3);
+  box-shadow: 0 4px 12px rgba(20, 83, 154, 0.3);
 }
 
 .btn-hover-fade {

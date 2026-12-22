@@ -10,13 +10,13 @@ import Icone from '@/components/Icone';
 import { useParametres } from '@/context/ParametresContext';
 
 const TYPES_NOTIF = {
-  reservation:          { ico: 'cadeau', bg: '#FFF3D0' },
+  reservation:          { ico: 'cadeau', bg: 'var(--orl)' },
   contact:              { ico: 'telephone', bg: '#E8F9EE' },
   confirmation_requise: { ico: 'valide', bg: '#E8F5EE' },
   don_cloture:          { ico: 'fete', bg: '#E8F5EE' },
   don_supprime:         { ico: 'annule', bg: '#FDE8EB' },
-  enchere_offre:        { ico: 'vente', bg: '#FFF3D0' },
-  enchere_gagnant:      { ico: 'trophee', bg: '#FFF3D0' },
+  enchere_offre:        { ico: 'vente', bg: 'var(--orl)' },
+  enchere_gagnant:      { ico: 'trophee', bg: 'var(--orl)' },
   enchere_termine:      { ico: 'cloche', bg: '#F0F0F0' },
 };
 

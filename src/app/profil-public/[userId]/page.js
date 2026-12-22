@@ -161,7 +161,7 @@ export default function ProfilPublicPage() {
                 >
                   <div
                     className="h-24 flex items-center justify-center relative"
-                    style={{ backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}
+                    style={{ backgroundColor: 'var(--card2)' }}
                   >
                     {don.photos?.[0] ? (
                       // eslint-disable-next-line @next/next/no-img-element
