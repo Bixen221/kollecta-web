@@ -144,13 +144,13 @@ export default function Accueil() {
             {lieu && !changer && (
               <p className="mt-2 text-sm inline-flex flex-wrap items-center gap-x-2 gap-y-1" style={{ color: 'var(--txt2)' }}>
                 <MapPin size={15} aria-hidden="true" /> Autour de <strong style={{ color: 'var(--txt)' }}>{lieu}</strong>
-                <button type="button" onClick={() => setChanger(true)} className="inline-flex items-center gap-1 underline underline-offset-4 font-semibold" style={{ color: 'var(--bord)' }}>
+                <button type="button" onClick={() => setChanger(true)} className="inline-flex items-center gap-1 underline underline-offset-4 font-semibold" style={{ color: 'var(--or)' }}>
                   <Pencil size={13} aria-hidden="true" /> Changer
                 </button>
               </p>
             )}
           </div>
-          <Link href="/dons" className="font-semibold text-sm underline underline-offset-4 shrink-0" style={{ color: 'var(--bord)' }}>
+          <Link href="/dons" className="font-semibold text-sm underline underline-offset-4 shrink-0" style={{ color: 'var(--or)' }}>
             Tous les dons
           </Link>
         </div>
@@ -174,7 +174,7 @@ export default function Accueil() {
         {chargement ? (
           <p style={{ color: 'var(--txt2)' }}>Chargement des dons…</p>
         ) : dons.length === 0 ? (
-          <p style={{ color: 'var(--txt2)' }}>Aucun don pour le moment. <Link href="/publier/don" className="underline font-semibold" style={{ color: 'var(--bord)' }}>Publie le premier</Link>.</p>
+          <p style={{ color: 'var(--txt2)' }}>Aucun don pour le moment. <Link href="/publier/don" className="underline font-semibold" style={{ color: 'var(--or)' }}>Publie le premier</Link>.</p>
         ) : (
           <div className="dl-rail">
             {dons.map((don) => (
@@ -204,7 +204,7 @@ export default function Accueil() {
       <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
         <div className="flex items-end justify-between gap-4 mb-6">
           <h2 className="dl-h2" style={{ color: 'var(--txt)' }}>Ventes en cours</h2>
-          <Link href="/encheres" className="font-semibold text-sm underline underline-offset-4 shrink-0" style={{ color: 'var(--bord)' }}>
+          <Link href="/encheres" className="font-semibold text-sm underline underline-offset-4 shrink-0" style={{ color: 'var(--or)' }}>
             Toutes les ventes
           </Link>
         </div>
