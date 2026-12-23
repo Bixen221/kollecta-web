@@ -27,7 +27,11 @@ export default function DonsPage() {
   // Un quartier qui porte le nom de la ville n'est pas proposé deux fois
   const quartierDistinct = localite?.quartier && localite.quartier.trim().toLowerCase() !== (localite.ville || '').trim().toLowerCase()
     ? localite.quartier : null;
-  const zoneActive = zone ?? (quartierDistinct ? 'quartier' : localite?.ville ? 'ville' : 'partout');
+  // Le lieu est un simple filtre : par défaut, on montre tout le Sénégal
+  // Après « Changer de lieu », 'auto' applique le lieu choisi (quartier, sinon ville)
+  const zoneActive = zone === 'auto'
+    ? (quartierDistinct ? 'quartier' : localite?.ville ? 'ville' : 'partout')
+    : (zone ?? 'partout');
 
   const filtres = ['Tout', 'Nourriture', 'Matériels', 'Urgent', 'Réservés'];
 
@@ -104,8 +108,8 @@ export default function DonsPage() {
           <div className="-mt-4 mb-8">
             <ChoixLocalite
               localite={localite}
-              onChoisir={(l) => { setLocalite(l); setZone(null); setChangerLieu(false); }}
-              onPosition={async () => { await utiliserPosition(); setZone(null); setChangerLieu(false); }}
+              onChoisir={(l) => { setLocalite(l); setZone('auto'); setChangerLieu(false); }}
+              onPosition={async () => { await utiliserPosition(); setZone('auto'); setChangerLieu(false); }}
               onFermer={() => setChangerLieu(false)}
             />
           </div>
